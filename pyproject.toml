@@ -7,8 +7,11 @@ dependencies = [
     "django>=6.1,<6.2",
     "django-environ>=0.14.0",
     "gunicorn>=26.2.0",
+    "httpx>=0.28.1",
     "psycopg[binary]>=3.3.6",
+    "pyyaml>=6.0.3",
     "whitenoise>=6.12.0",
+    "xmlschema>=4.3.2",
 ]
 
 [dependency-groups]
@@ -40,6 +43,10 @@ project-includes = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests/unit"]
+markers = [
+    "integration: requires a fresh FOLIO test stack via FOLIO_TEST_BASE_URL",
+]
 
 [tool.djlint]
 # H031: <meta name="keywords"> is deprecated and ignored by search engines.
