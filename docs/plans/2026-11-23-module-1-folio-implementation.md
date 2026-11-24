@@ -116,6 +116,8 @@ CI, and final documentation are Plan C
 **Files:**
 - Modify: `pyproject.toml`
 - Create: `ibis_folio/__init__.py`
+- Create: `tests/unit/__init__.py`
+- Create: `tests/unit/plugin/__init__.py`
 - Create: `tests/unit/plugin/test_package.py`
 
 **Step 1: Write the failing test**
@@ -140,6 +142,7 @@ Run:
 
 ```bash
 uv add httpx xmlschema pyyaml
+uv add --dev poethepoet
 ```
 
 Create `ibis_folio/__init__.py`:
@@ -154,11 +157,23 @@ Merge these keys into the existing `[tool.pytest.ini_options]` block in
 `pyproject.toml`; do not add a second table header:
 
 ```toml
-testpaths = ["tests/unit"]
+testpaths = ["tests"]
 markers = [
     "integration: requires a fresh FOLIO test stack via FOLIO_TEST_BASE_URL",
 ]
 ```
+
+Add the test tasks:
+
+```toml
+[tool.poe.tasks]
+unittests = "pytest -m 'not integration'"
+integrationtests = "pytest tests/integration -m integration"
+alltests = "pytest"
+```
+
+Use `uv run poe unittests` for the fast default suite and
+`uv run poe integrationtests` for the opt-in tier.
 
 **Step 4: Run test to verify it passes**
 
