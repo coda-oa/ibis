@@ -1,8 +1,15 @@
 # Module 1: FOLIO → IBIS Implementation Plan
 
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
+> **Execution note:** Work through the tasks in order with TDD. The user commits;
+> ignore the per-task commit blocks below.
 
 **Goal:** Build the Module 1 pipeline that reads acquisition data from FOLIO, maps it to the IBIS `resource` openCost extension, validates the XML, and stores a source-scoped projection in the IBIS portal with a read-only dashboard.
+
+**Scope:** Tasks 1–22 only: plugin, portal ingestion, sync, and dashboard. The
+disposable FOLIO stack is Plan A
+(`docs/plans/2026-11-24-folio-test-stack.md`); end-to-end tests, integration
+CI, and final documentation are Plan C
+(`docs/plans/2026-11-24-module-1-integration.md`).
 
 **Architecture:** A Django-free plugin package `ibis_folio/` owns FOLIO access, mapping, and XML generation. The XML is the only interface contract. The portal validates and imports that XML in `config/actions/`, stores it in the `config/data/` app (`Source`, `Import`, `Resource`, `Invoice`, `CostPeriod`, `CostItem`, `Reservation`), and renders one read-only dashboard through `config/readers/` and `config/interfaces/`. Each sync replaces only the rows of its own `Source`; raw XML is retained as import history.
 
@@ -14,11 +21,13 @@
 
 - Step 0 is already executed: old `config/data/`, `config/actions/`, old tests, fixtures, and the `data` migrations are removed; `settings.py`, `pyproject.toml`, `uv.lock` are back at HEAD.
 - `docs/xsd/opencost_ibis.xsd`, `docs/examples/resource-example.xml`, and the design documents are present and must not be modified by this plan.
-- FOLIO is only used for two things: (a) a manual, read-only fixture capture; (b) opt-in integration tests against a fresh, disposable stack. Unit tests never touch FOLIO.
-- The FOLIO test-stack recipe is outside this plan. Integration tests require `FOLIO_TEST_BASE_URL` and skip when it is absent.
+- FOLIO is only used for a manual, read-only fixture capture during Plan B;
+  unit tests never touch FOLIO.
+- Integration tests and the disposable FOLIO stack are Plan C and Plan A. They
+  require `FOLIO_TEST_BASE_URL` and skip when it is absent.
 - **First run:** the first sync is started with `manage.py sync_module1`; that creates the `Source`. The dashboard button appears only after a FOLIO `Source` exists.
 - **Local FOLIO from inside Docker:** use `http://host.docker.internal:8000` (Kong), not `localhost` — inside the IBIS container `localhost` is the container itself.
-- **Mapping file:** `config/ibis-mapping.yaml` exists but is empty. `resource_type` falls back to `other`, `scope` is omitted until institution mappings are added.
+- **Mapping file:** `config/ibis-mapping.yaml` is created in Task 6 with an empty but valid mapping. `resource_type` falls back to `other`, `scope` is omitted until institution mappings are added.
 
 ## Architecture target (SOLID)
 
@@ -27,7 +36,7 @@
   Both `ibis_folio` and `config.data` depend on it; the portal must never import
   `ibis_folio`.
 - **`ibis_folio/` — FOLIO adapter.** `client.py` (HTTP/auth/pagination),
-  `mapping.py`, `snapshot.py`, `writer.py`, `pipeline.py`, `cli.py`, and the
+  `mapping.py`, `capture.py`, `snapshot.py`, `writer.py`, `pipeline.py`, `cli.py`, and the
   split mapper package:
   - `mapper/helpers.py` — shared record indexing
   - `mapper/core.py` — inclusion + `map_resources`
@@ -65,7 +74,7 @@
   the end of the whole implementation. The per-task commit blocks from the
   template are intentionally overridden — ignore them.
 - Test names use `test__<given>__<when>__<then>`.
-- Unit tests live under `tests/unit/`; integration tests live under `tests/integration/` and carry `@pytest.mark.integration`.
+- Unit tests live under `tests/unit/`; integration tests live under `tests/integration/`, carry `@pytest.mark.integration`, and belong to Plan C.
 - The plugin must never import Django. The portal may import `ibis_folio`.
 - Decimal values are `decimal.Decimal`; dates crossing the plugin boundary are ISO strings.
 
@@ -141,11 +150,10 @@ Create `ibis_folio/__init__.py`:
 __version__ = "0.1.0"
 ```
 
-Append to `pyproject.toml`:
+Merge these keys into the existing `[tool.pytest.ini_options]` block in
+`pyproject.toml`; do not add a second table header:
 
 ```toml
-[tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings"
 testpaths = ["tests/unit"]
 markers = [
     "integration: requires a fresh FOLIO test stack via FOLIO_TEST_BASE_URL",
@@ -228,7 +236,7 @@ def test__vocab__matches_xsd_enum(enum, simple_type, schema):
 
 Run: `uv run pytest tests/unit/plugin/test_vocab.py -v`
 
-Expected: FAIL with `ModuleNotFoundError: No module named 'ibis_folio.vocab'`.
+Expected: FAIL with `ModuleNotFoundError: No module named 'ibis_opencost'`.
 
 **Step 3: Implement the vocabularies**
 
@@ -489,7 +497,7 @@ Expected: FAIL with `ModuleNotFoundError`.
 `ibis_folio/config.py`:
 
 ```python
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -497,7 +505,7 @@ class FolioConfig:
     base_url: str
     tenant: str
     username: str
-    password: str
+    password: str = field(repr=False)
     page_size: int = 100
     connect_timeout: float = 10.0
     read_timeout: float = 30.0
@@ -714,6 +722,7 @@ from pathlib import Path
 import pytest
 
 from ibis_folio.mapping import MappingConfig
+from ibis_opencost.vocab import ResourceType, Scope
 
 YAML = """
 resource_type:
@@ -733,8 +742,8 @@ def test__mapping__normalizes_keys_and_reads_targets(tmp_path: Path):
 
     mapping = MappingConfig.load(path)
 
-    assert mapping.lookup("resource_type", "material_type", "buch") == "book"
-    assert mapping.lookup("scope", "fund_codes", "konsort") == "consortial"
+    assert mapping.lookup_resource_type("material_type", "buch") is ResourceType.BOOK
+    assert mapping.lookup_scope("fund_codes", "konsort") is Scope.CONSORTIAL
 
 
 def test__mapping__unknown_target__raises(tmp_path: Path):
@@ -756,69 +765,99 @@ Expected: FAIL with `ModuleNotFoundError`.
 ```python
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
+from typing import Literal, cast
 
 import yaml
-
 from ibis_opencost.vocab import ResourceType, Scope
 
-RESOURCE_TYPE_LEVELS = {
+type ResourceTypeLevel = Literal[
     "statistical_code",
     "mode_of_issuance",
     "instance_type",
     "material_type",
-}
-SCOPE_LEVELS = {"fund_codes", "acquisition_units"}
+]
+type ScopeLevel = Literal["fund_codes", "acquisition_units"]
+type ResourceTypeMap = Mapping[ResourceTypeLevel, Mapping[str, ResourceType]]
+type ScopeMap = Mapping[ScopeLevel, Mapping[str, Scope]]
+
+RESOURCE_TYPE_LEVELS: frozenset[ResourceTypeLevel] = frozenset(
+    {
+        "statistical_code",
+        "mode_of_issuance",
+        "instance_type",
+        "material_type",
+    }
+)
+SCOPE_LEVELS: frozenset[ScopeLevel] = frozenset({"fund_codes", "acquisition_units"})
 
 
 def _normalize(value: str) -> str:
     return value.strip().casefold()
 
 
-def _section(
-    raw: dict,
+def _section[Level: str, Target: StrEnum](
+    raw: Mapping[str, object],
     name: str,
-    allowed_levels: set[str],
-    allowed_targets: set[str],
-) -> dict[str, dict[str, str]]:
-    section = raw.get(name, {}) or {}
-    if not isinstance(section, dict):
-        raise ValueError(f"{name} must be a mapping")
-    result: dict[str, dict[str, str]] = {}
-    for level, entries in section.items():
-        if level not in allowed_levels:
-            raise ValueError(f"unknown {name} level: {level}")
-        if not isinstance(entries, dict):
-            raise ValueError(f"{name}.{level} must be a mapping")
-        result[level] = {}
+    allowed_levels: frozenset[Level],
+    target_enum: type[Target],
+) -> dict[Level, dict[str, Target]]:
+    raw_section = raw.get(name)
+    if raw_section is None:
+        return {}
+    if not isinstance(raw_section, Mapping):
+        raise TypeError(f"{name} must be a mapping")
+
+    result: dict[Level, dict[str, Target]] = {}
+    for raw_level, entries in raw_section.items():
+        if not isinstance(raw_level, str) or raw_level not in allowed_levels:
+            raise ValueError(f"unknown {name} level: {raw_level}")
+        level = cast(Level, raw_level)
+        if not isinstance(entries, Mapping):
+            raise TypeError(f"{name}.{level} must be a mapping")
+
+        mapping: dict[str, Target] = {}
         for source_value, target in entries.items():
-            if target not in allowed_targets:
-                raise ValueError(f"invalid {name} target: {target}")
-            result[level][_normalize(str(source_value))] = str(target)
+            try:
+                parsed_target = target_enum(str(target))
+            except ValueError as error:
+                raise ValueError(f"invalid {name} target: {target}") from error
+            mapping[_normalize(str(source_value))] = parsed_target
+        result[level] = mapping
     return result
 
 
 @dataclass(frozen=True)
 class MappingConfig:
-    resource_type: dict[str, dict[str, str]]
-    scope: dict[str, dict[str, str]]
+    resource_type: ResourceTypeMap
+    scope: ScopeMap
 
     @classmethod
-    def load(cls, path: Path) -> "MappingConfig":
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    def load(cls, path: Path) -> MappingConfig:
+        loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if not isinstance(loaded, Mapping):
+            raise TypeError("mapping file must contain a mapping")
+        raw = cast("Mapping[str, object]", loaded)
         return cls(
             resource_type=_section(
                 raw,
                 "resource_type",
                 RESOURCE_TYPE_LEVELS,
-                {item.value for item in ResourceType},
+                ResourceType,
             ),
-            scope=_section(raw, "scope", SCOPE_LEVELS, {item.value for item in Scope}),
+            scope=_section(raw, "scope", SCOPE_LEVELS, Scope),
         )
 
-    def lookup(self, section: str, level: str, value: str) -> str | None:
-        return getattr(self, section).get(level, {}).get(_normalize(value))
+    def lookup_resource_type(
+        self, level: ResourceTypeLevel, value: str
+    ) -> ResourceType | None:
+        return self.resource_type.get(level, {}).get(_normalize(value))
+
+    def lookup_scope(self, level: ScopeLevel, value: str) -> Scope | None:
+        return self.scope.get(level, {}).get(_normalize(value))
 ```
 
 Create `config/ibis-mapping.yaml` with an empty but valid mapping:
@@ -840,7 +879,8 @@ Expected: PASS.
 **Step 5: Stop — do not commit**
 
 ```bash
-git add ibis_folio/mapping.py tests/unit/plugin/test_mapping.py
+git add ibis_folio/mapping.py config/ibis-mapping.yaml \
+  tests/unit/plugin/test_mapping.py
 git commit -m "feat(plugin): add validated institution mapping configuration"
 ```
 
@@ -850,6 +890,7 @@ git commit -m "feat(plugin): add validated institution mapping configuration"
 
 **Files:**
 - Create: `ibis_folio/endpoints.py`
+- Create: `ibis_folio/capture.py`
 - Create: `scripts/capture_folio_fixtures.py`
 - Create: `tests/unit/plugin/test_capture.py`
 - Create: `tests/fixtures/folio/README.md`
@@ -2127,6 +2168,7 @@ Expected: FAIL because `map_resources` still returns `ResourceType.OTHER` and `s
 Add to `ibis_folio/mapper/classification.py`:
 
 ```python
+from ibis_folio.mapping import MappingConfig, ResourceTypeLevel
 from ibis_opencost.vocab import ResourceType, Scope
 
 
@@ -2143,7 +2185,7 @@ def _resource_type(
     line: dict,
     instance: dict,
     snapshot: FolioSnapshot,
-    mapping,
+    mapping: MappingConfig,
     warnings: list[str],
 ) -> ResourceType:
     override = _tag_value(line, "ibis:resource-type")
@@ -2158,7 +2200,7 @@ def _resource_type(
     instance_types = _index(snapshot.instance_types)
     material_types = _index(snapshot.material_types)
 
-    levels = (
+    levels: tuple[tuple[ResourceTypeLevel, list[str]], ...] = (
         (
             "statistical_code",
             _lookup_names(instance.get("statisticalCodeIds", []), statistical_codes),
@@ -2183,10 +2225,10 @@ def _resource_type(
         targets = {
             target
             for value in values
-            if (target := mapping.lookup("resource_type", level, value))
+            if (target := mapping.lookup_resource_type(level, value))
         }
         if len(targets) == 1:
-            return ResourceType(next(iter(targets)))
+            return next(iter(targets))
         if len(targets) > 1:
             warnings.append(
                 f"conflicting resource_type at {level}: {sorted(targets)}; mapped to other"
@@ -2200,7 +2242,7 @@ def _scope(
     line: dict,
     order: dict,
     snapshot: FolioSnapshot,
-    mapping,
+    mapping: MappingConfig,
     cost_type: CostType,
     warnings: list[str],
 ) -> Scope | None:
@@ -2208,20 +2250,20 @@ def _scope(
         return None
 
     acquisition_units = _index(snapshot.acquisition_units)
-    targets: set[str] = set()
+    targets: set[Scope] = set()
     for distribution in line.get("fundDistribution", []):
-        target = mapping.lookup("scope", "fund_codes", distribution.get("code", ""))
+        target = mapping.lookup_scope("fund_codes", distribution.get("code", ""))
         if target:
             targets.add(target)
     for unit_id in order.get("acqUnitIds", []):
         name = (acquisition_units.get(unit_id) or {}).get("name")
         if name:
-            target = mapping.lookup("scope", "acquisition_units", name)
+            target = mapping.lookup_scope("acquisition_units", name)
             if target:
                 targets.add(target)
 
     if len(targets) == 1:
-        return Scope(next(iter(targets)))
+        return next(iter(targets))
     if len(targets) > 1:
         warnings.append(f"conflicting scope values {sorted(targets)}; omitted")
     return None
@@ -2843,6 +2885,7 @@ def test__build_resource_xml__collects_maps_and_validates(monkeypatch):
             },
         ),
         acquisition_methods=({"id": "m-purchase", "value": "Purchase"},),
+        warnings=("pagination warning",),
     )
     monkeypatch.setattr(pipeline, "collect", lambda client: snapshot)
 
@@ -2860,7 +2903,7 @@ def test__build_resource_xml__collects_maps_and_validates(monkeypatch):
         sync_date="2026-11-23",
     )
 
-    assert warnings == []
+    assert warnings == ["pagination warning"]
     assert xmlschema.XMLSchema(str(XSD)).is_valid(raw.decode())
 ```
 
@@ -2898,9 +2941,10 @@ def build_resource_xml(
     active_client = client or FolioClient(config)
     try:
         snapshot = collect(active_client)
-        resources, warnings = map_resources(
+        resources, mapping_warnings = map_resources(
             snapshot, mapping, institution, sync_date=sync_date
         )
+        warnings = [*snapshot.warnings, *mapping_warnings]
         raw = write_xml(resources, schema_path)
         return raw, warnings
     finally:
@@ -3340,7 +3384,7 @@ class Reservation(models.Model):
         ]
         indexes = [
             models.Index(
-                fields=["resource", "currency", "fiscal_year_code"],
+                fields=["resource", "currency", "cost_type", "fiscal_year_code"],
                 name="reservation_reporting_idx",
             )
         ]
@@ -3430,6 +3474,24 @@ def source(name="folio-diku", institution="Universitätsbibliothek der TU Brauns
 
 def test__import__invalid_xml__stores_nothing():
     result = import_resource_xml(b"<wrong/>", source())
+
+    assert result.status is ImportStatus.INVALID
+    assert Import.objects.count() == 0
+
+
+def test__import__invalid_xml_after_valid__keeps_previous_active():
+    folio_source = source()
+    first = import_resource_xml(EXAMPLE, folio_source)
+
+    result = import_resource_xml(b"<wrong/>", folio_source)
+
+    assert result.status is ImportStatus.INVALID
+    assert Import.objects.get(pk=first.import_id).status == "active"
+    assert Import.objects.filter(source=folio_source).count() == 1
+
+
+def test__import__institution_mismatch__stores_nothing():
+    result = import_resource_xml(EXAMPLE, source(institution="Other Library"))
 
     assert result.status is ImportStatus.INVALID
     assert Import.objects.count() == 0
@@ -3592,7 +3654,7 @@ def import_resource_xml(raw_xml: bytes, source: Source) -> ImportResult:
 
 Run: `uv run pytest tests/unit/portal/test_importer_snapshot.py -v`
 
-Expected: FAIL at the last test because `normalize` is not implemented yet. Task 17 is only complete when Task 18 lands; run this command after Task 18. For now, run only the first two tests:
+Expected: FAIL at the last test because `normalize` is not implemented yet. Task 17 is only complete when Task 18 lands; run this command after Task 18. Before then, run only the invalid-XML test that does not reach `normalize`:
 
 Run:
 
@@ -4316,7 +4378,7 @@ git add config/interfaces/management_commands config/settings.py \
 git commit -m "feat(interfaces): add sync_module1 management command"
 ```
 
-## Phase C — Dashboard and verification
+## Phase C — Dashboard
 
 ### Task 21: Render the Module 1 dashboard
 
@@ -4613,6 +4675,7 @@ git commit -m "feat(ui): add read-only module 1 dashboard"
 - Modify: `config/interfaces/http/views.py`
 - Modify: `config/interfaces/http/urls.py`
 - Modify: `config/interfaces/http/templates/module_1.html`
+- Modify: `config/interfaces/http/templates/base.html`
 - Create: `tests/unit/portal/test_sync_button.py`
 
 **Step 1: Write the failing test**
@@ -4651,6 +4714,16 @@ def test__sync_button__success__redirects_with_counts(client, monkeypatch):
     assert response.status_code == 302
     messages = [str(message) for message in get_messages(response.wsgi_request)]
     assert any("resources=9" in message for message in messages)
+
+
+def test__sync_button__form__posts_source_pk(client):
+    source = Source.objects.create(
+        kind=Source.Kind.FOLIO, name="folio-diku", institution_name="Example Library"
+    )
+
+    response = client.get(reverse("module-1"))
+
+    assert f'name="source_id" value="{source.pk}"' in response.content.decode()
 ```
 
 **Step 2: Run test to verify it fails**
@@ -4711,7 +4784,7 @@ Add the form block to the header of `module_1.html`:
             {% for record in sources %}
                 <form method="post" action="{% url 'module-1-sync' %}">
                     {% csrf_token %}
-                    <input type="hidden" name="source_id" value="{{ record.source_id }}">
+                    <input type="hidden" name="source_id" value="{{ record.pk }}">
                     <button class="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white">
                         Sync {{ record.source.name }}
                     </button>
@@ -4749,512 +4822,16 @@ git commit -m "feat(ui): add module 1 sync button"
 
 ---
 
-### Task 23: Add integration-test harness and end-to-end sync test
+## Plan B handoff
 
-**Files:**
-- Create: `tests/integration/__init__.py`
-- Create: `tests/integration/conftest.py`
-- Create: `tests/integration/folio_api.py`
-- Create: `tests/integration/test_folio_sync.py`
+Plan B ends after Task 22. The integration tail now lives in
+`docs/plans/2026-11-24-module-1-integration.md` (Plan C), and the disposable
+FOLIO stack lives in `docs/plans/2026-11-24-folio-test-stack.md` (Plan A).
 
-**Step 1: Write the failing test**
-
-`tests/integration/conftest.py`:
-
-```python
-import os
-
-import pytest
-
-
-def pytest_collection_modifyitems(config, items):
-    if os.environ.get("FOLIO_TEST_BASE_URL"):
-        return
-    skip = pytest.mark.skip(reason="FOLIO_TEST_BASE_URL is not set")
-    for item in items:
-        if "tests/integration" in str(item.fspath):
-            item.add_marker(skip)
-```
-
-`tests/integration/folio_api.py`:
-
-```python
-from __future__ import annotations
-
-import os
-import uuid
-
-import httpx
-
-
-def base_url() -> str:
-    return os.environ["FOLIO_TEST_BASE_URL"].rstrip("/")
-
-
-def tenant() -> str:
-    return os.environ.get("FOLIO_TEST_TENANT", "diku")
-
-
-def credentials() -> tuple[str, str]:
-    return (
-        os.environ.get("FOLIO_TEST_USERNAME", "diku_admin"),
-        os.environ.get("FOLIO_TEST_PASSWORD", "admin"),
-    )
-
-
-class FolioApi:
-    def __init__(self) -> None:
-        self.client = httpx.Client(base_url=base_url(), timeout=30.0)
-        username, password = credentials()
-        response = self.client.post(
-            "/authn/login",
-            json={"username": username, "password": password},
-            headers={"x-okapi-tenant": tenant()},
-        )
-        response.raise_for_status()
-        self.token = response.json()["okapiToken"]
-
-    def headers(self) -> dict[str, str]:
-        return {
-            "x-okapi-tenant": tenant(),
-            "Authorization": f"Bearer {self.token}",
-        }
-
-    def get(self, path: str, **params) -> dict:
-        response = self.client.get(path, params=params, headers=self.headers())
-        response.raise_for_status()
-        return response.json()
-
-    def post(self, path: str, payload: dict) -> dict:
-        response = self.client.post(path, json=payload, headers=self.headers())
-        response.raise_for_status()
-        return response.json() if response.content else {}
-
-    def close(self) -> None:
-        self.client.close()
-
-
-def unique(prefix: str) -> str:
-    return f"{prefix}-{uuid.uuid4().hex[:8]}"
-```
-
-`tests/integration/test_folio_sync.py`:
-
-```python
-from __future__ import annotations
-
-import os
-from pathlib import Path
-
-import pytest
-
-from config.actions.folio_adapter import build_resource_xml
-from config.actions.folio_settings import SyncSettings
-from config.actions.folio_sync import sync_module1
-from config.data.models import CostItem, Source
-from tests.integration.folio_api import FolioApi, unique
-
-pytestmark = pytest.mark.integration
-
-
-def test__sync__seeded_order_and_invoice__becomes_resource():
-    api = FolioApi()
-    vendor = api.post(
-        "/organizations/organizations",
-        {"name": unique("Vendor"), "code": unique("V"), "isVendor": True},
-    )
-    # The fresh stack already contains fiscal year, fund, material type,
-    # acquisition method and location records; pick the first of each.
-    material_type = api.get("/material-types", limit=1)["mtypes"][0]
-    method = api.get("/orders/acquisition-methods", limit=1)["acquisitionMethods"][0]
-    fund = api.get("/finance/funds", limit=1)["funds"][0]
-    location = api.get("/locations", limit=1)["locations"][0]
-    fiscal_year = api.get("/finance/fiscal-years", limit=1)["fiscalYears"][0]
-
-    order = api.post(
-        "/orders/composite-orders",
-        {
-            "poNumber": unique("PO"),
-            "vendor": vendor["id"],
-            "orderType": "One-Time",
-            "approved": False,
-            "workflowStatus": "Pending",
-            "poLines": [
-                {
-                    "titleOrPackage": unique("Book"),
-                    "orderFormat": "Physical Resource",
-                    "acquisitionMethod": method["id"],
-                    "isPackage": False,
-                    "cost": {
-                        "currency": "USD",
-                        "listUnitPrice": 10.0,
-                        "quantityPhysical": 1,
-                        "quantityElectronic": 0,
-                        "poLineEstimatedPrice": 10.0,
-                    },
-                    "physical": {
-                        "materialType": material_type["id"],
-                        "createInventory": "Instance, Holding, Item",
-                    },
-                    "locations": [
-                        {
-                            "locationId": location["id"],
-                            "quantity": 1,
-                            "quantityPhysical": 1,
-                            "quantityElectronic": 0,
-                        }
-                    ],
-                    "fundDistribution": [
-                        {
-                            "fundId": fund["id"],
-                            "code": fund["code"],
-                            "distributionType": "percentage",
-                            "value": 100.0,
-                        }
-                    ],
-                }
-            ],
-        },
-    )
-    line_id = order["poLines"][0]["id"]
-    api.post(f"/orders/composite-orders/{order['id']}/approve", {})
-    invoice = api.post(
-        "/invoice/invoices",
-        {
-            "folioInvoiceNo": unique("INV"),
-            "vendorId": vendor["id"],
-            "currency": "USD",
-            "invoiceDate": "2026-11-23T00:00:00.000+00:00",
-            "status": "Open",
-            "fiscalYearId": fiscal_year["id"],
-        },
-    )
-    api.post(
-        "/invoice/invoice-lines",
-        {
-            "invoiceId": invoice["id"],
-            "poLineId": line_id,
-            "total": 10.0,
-            "subTotal": 10.0,
-        },
-    )
-    api.post(f"/invoice/invoices/{invoice['id']}/approve", {})
-    api.post(
-        f"/invoice/invoices/{invoice['id']}/pay",
-        {"amount": 10.0, "currency": "USD"},
-    )
-
-    settings = SyncSettings(
-        folio_base_url=os.environ["FOLIO_TEST_BASE_URL"],
-        folio_tenant=os.environ.get("FOLIO_TEST_TENANT", "diku"),
-        folio_username=os.environ.get("FOLIO_TEST_USERNAME", "diku_admin"),
-        folio_password=os.environ.get("FOLIO_TEST_PASSWORD", "admin"),
-        institution_name=os.environ.get(
-            "IBIS_TEST_INSTITUTION", "Integration Library"
-        ),
-        institution_name_type="full",
-        institution_id_value="",
-        institution_id_type="",
-        source_name=unique("folio-test"),
-        mapping_path=Path("config/ibis-mapping.yaml"),
-        schema_path=Path("docs/xsd/opencost_ibis.xsd"),
-    )
-    summary = sync_module1(settings, builder=build_resource_xml)
-
-    assert summary.status == "imported"
-    assert summary.counts["resources"] >= 1
-    source = Source.objects.get(kind=Source.Kind.FOLIO, name=settings.source_name)
-    assert CostItem.objects.filter(period__resource__import_record__source=source).exists()
-    api.close()
-```
-
-The exact FOLIO payloads may need small adjustments for the installed FOLIO version; the test must be run against the fresh stack, not the developer's instance.
-
-**Step 2: Run test to verify it fails/skips**
-
-Run: `uv run pytest tests/integration -m integration -v`
-
-Expected without `FOLIO_TEST_BASE_URL`: SKIPPED. With a fresh stack: FAIL until the helper payloads are adjusted to the installed FOLIO version.
-
-**Step 3: Adjust payloads against the fresh stack**
-
-Start the fresh FOLIO stack, export:
+Run the complete unit suite before handing off:
 
 ```bash
-export FOLIO_TEST_BASE_URL=http://localhost:8000
-export FOLIO_TEST_TENANT=diku
-export FOLIO_TEST_USERNAME=diku_admin
-export FOLIO_TEST_PASSWORD=admin
+uv run pytest -m "not integration"
 ```
 
-Run the test, inspect FOLIO validation errors, and add only fields the stack requires. Do not weaken assertions.
-
-**Step 4: Run test to verify it passes**
-
-Run: `uv run pytest tests/integration -m integration -v`
-
-Expected: PASS against the fresh stack.
-
-**Step 5: Stop — do not commit**
-
-```bash
-git add tests/integration
-git commit -m "test(integration): sync a seeded FOLIO order end to end"
-```
-
----
-
-### Task 24: Wire CI for unit and integration tiers
-
-**Files:**
-- Modify: `.github/workflows/ci.yml`
-- Create: `.github/workflows/integration.yml`
-- Modify: `README.md`
-
-**Step 1: Write the failing check**
-
-There is no test for workflow YAML. Use a command assertion instead:
-
-Run:
-
-```bash
-uv run pytest -m "not integration" --collect-only -q
-```
-
-Expected: collects only unit tests; no `tests/integration` entries.
-
-**Step 2: Update the unit CI job**
-
-Change the test step in `.github/workflows/ci.yml` to:
-
-```yaml
-      - name: Run unit tests
-        env:
-          DATABASE_URL: postgres://ibis:ibis-password@localhost:5432/ibis
-        run: uv run pytest -m "not integration"
-```
-
-**Step 3: Add the integration workflow**
-
-Create `.github/workflows/integration.yml`:
-
-```yaml
-name: Integration
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 3 * * *"
-
-permissions:
-  contents: read
-
-jobs:
-  folio-sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-      - name: Install dependencies
-        run: uv sync --frozen
-      - name: Run integration tests
-        env:
-          DATABASE_URL: ${{ secrets.IBIS_TEST_DATABASE_URL }}
-          FOLIO_TEST_BASE_URL: ${{ secrets.FOLIO_TEST_BASE_URL }}
-          FOLIO_TEST_TENANT: ${{ secrets.FOLIO_TEST_TENANT }}
-          FOLIO_TEST_USERNAME: ${{ secrets.FOLIO_TEST_USERNAME }}
-          FOLIO_TEST_PASSWORD: ${{ secrets.FOLIO_TEST_PASSWORD }}
-        run: uv run pytest tests/integration -m integration
-```
-
-The fresh FOLIO stack itself is provisioned outside this job; the job only receives its URL. Without the secrets the tests skip.
-
-**Step 4: Document configuration**
-
-Append to `README.md`:
-
-````markdown
-## Module 1 FOLIO sync
-
-Required environment variables:
-
-- `FOLIO_BASE_URL`, `FOLIO_TENANT`, `FOLIO_USERNAME`, `FOLIO_PASSWORD`
-- `IBIS_INSTITUTION_NAME`, optional `IBIS_INSTITUTION_NAME_TYPE`,
-  `IBIS_INSTITUTION_ID_VALUE`, `IBIS_INSTITUTION_ID_TYPE`
-- `IBIS_SOURCE_NAME` (default `folio`), `IBIS_MAPPING_FILE`
-  (default `config/ibis-mapping.yaml`)
-
-Run a sync:
-
-```bash
-uv run python manage.py sync_module1 --source folio-diku
-```
-
-The first run creates the `Source`; afterwards the Module 1 dashboard shows a
-sync button. When Django runs in Docker, use
-`FOLIO_BASE_URL=http://host.docker.internal:8000` for Kong — `localhost:8000`
-inside the container is the container itself.
-
-Integration tests require a fresh FOLIO stack and `FOLIO_TEST_BASE_URL`; they
-are never part of the default test run.
-````
-
-**Step 5: Verify and commit**
-
-Run: `uv run pytest -m "not integration" -q`
-
-Expected: all unit tests pass.
-
-```bash
-git add .github/workflows/ci.yml .github/workflows/integration.yml README.md
-git commit -m "ci: separate unit and integration test tiers"
-```
-
----
-
-### Task 25: Document Module 1 setup in the Zensical docs
-
-**Files:**
-- Create: `docs/module-1-folio.md`
-- Modify: `docs/production.md`
-- Modify: `zensical.toml`
-
-**Step 1: Confirm the page is missing**
-
-Run: `test -f docs/module-1-folio.md && echo exists || echo missing`
-
-Expected: `missing`.
-
-**Step 2: Write the page**
-
-Create `docs/module-1-folio.md`:
-
-````markdown
----
-icon: lucide/plug
----
-
-# Module 1 — FOLIO sync
-
-IBIS reads acquisition data from FOLIO, maps it to the IBIS `resource` openCost
-extension, validates the XML, and stores a read-only projection in the portal.
-Each sync replaces only the rows of its own source; FOLIO remains the source of
-truth.
-
-## Prerequisites
-
-- A running FOLIO/Eureka stack with Kong reachable from the IBIS container.
-- A FOLIO tenant and a user allowed to read orders, invoices, finance and
-  inventory data.
-- The IBIS institution name that is written into every `resource`.
-- The mapping file `config/ibis-mapping.yaml` (empty by default).
-
-## Configuration
-
-Set these environment variables for the IBIS deployment:
-
-```bash
-FOLIO_BASE_URL=http://host.docker.internal:8000
-FOLIO_TENANT=diku
-FOLIO_USERNAME=diku_admin
-FOLIO_PASSWORD=...
-IBIS_INSTITUTION_NAME="Example University Library"
-IBIS_SOURCE_NAME=folio-diku
-IBIS_MAPPING_FILE=config/ibis-mapping.yaml
-```
-
-When IBIS runs in Docker, use `host.docker.internal` (or the Docker gateway)
-for Kong. `localhost:8000` inside the IBIS container points at the container
-itself, not at FOLIO.
-
-Keep credentials in the deployment secret store or `.envs/`; never commit them
-and never paste them into the documentation.
-
-## Mapping
-
-`config/ibis-mapping.yaml` maps FOLIO vocabulary names to the IBIS vocabulary.
-Without mappings, `resource_type` falls back to `other` and `scope` is omitted.
-
-```yaml
-resource_type:
-  statistical_code:   {DATABASE: database}
-  mode_of_issuance:   {serial: journal, "integrating resource": loose-leaf}
-  instance_type:      {Text: book, "sound recording": av-medium}
-  material_type:      {Buch: book, Mikroform: microform}
-scope:
-  fund_codes:         {KONSORT: consortial}
-  acquisition_units:  {Verbund: consortial}
-```
-
-Keys are matched case-insensitively after trimming. Unknown target values fail
-the sync before FOLIO is contacted.
-
-## First sync
-
-The first sync is a management command; it creates the `Source` row:
-
-```bash
-python manage.py sync_module1 --source folio-diku
-```
-
-Afterwards the Module 1 dashboard shows a sync button for every FOLIO source.
-The command and the button share the same service and the same single-flight
-lock.
-
-## What is imported
-
-- One `resource` per PO line that is on an approved order, has a paid invoice,
-  or has an unreleased reservation.
-- Only `Paid` invoices become `amounts_paid`; approved-but-unpaid invoices are
-  not written as paid costs.
-- `amounts_reserved` contains the remaining amount of unreleased encumbrances,
-  per currency, cost type and fiscal year.
-- Paid and reserved amounts are displayed separately and are never added.
-- Amounts keep their source currency; IBIS does not convert currencies.
-
-## Troubleshooting
-
-- **401 / login fails:** check `FOLIO_BASE_URL`, tenant and credentials; Kong
-  must be running.
-- **Connection refused:** inside Docker, `localhost` is wrong; use
-  `host.docker.internal`.
-- **Institution mismatch:** the `institution` in the XML must match
-  `Source.institution_name`.
-- **No resources, only `other`:** the mapping file is empty or the FOLIO
-  vocabulary names do not match.
-- **Port conflict:** Kong commonly uses host port 8000; stop other services
-  bound to it.
-````
-
-**Step 3: Link the page from production docs and navigation**
-
-Append to `docs/production.md`:
-
-```markdown
-## Module 1: FOLIO sync
-
-See [Module 1 — FOLIO sync](module-1-folio.md) for configuring the FOLIO
-connection, the institution mapping and the first sync.
-```
-
-Add to `zensical.toml` navigation:
-
-```toml
-  { "Module 1 — FOLIO sync" = "module-1-folio.md" },
-```
-
-**Step 4: Build the documentation**
-
-Run: `zensical build --clean`
-
-Expected: build succeeds and `site/` contains the new page.
-
-**Step 5: Stop — do not commit**
-
-
-
-
-
-
+Expected: PASS with no FOLIO instance running.
