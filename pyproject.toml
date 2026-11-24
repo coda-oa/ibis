@@ -18,6 +18,7 @@ dependencies = [
 dev = [
     "commitizen>=4.19.0",
     "djlint>=1.36.4",
+    "poethepoet>=0.49.0",
     "pre-commit>=4.3.0",
     "pyrefly>=1.0.0",
     "pytest>=8.4",
@@ -43,10 +44,15 @@ project-includes = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
-testpaths = ["tests/unit"]
+testpaths = ["tests"]
 markers = [
     "integration: requires a fresh FOLIO test stack via FOLIO_TEST_BASE_URL",
 ]
+
+[tool.poe.tasks]
+unittests = "pytest -m 'not integration'"
+integrationtests = "pytest tests/integration -m integration"
+alltests = "pytest"
 
 [tool.djlint]
 # H031: <meta name="keywords"> is deprecated and ignored by search engines.

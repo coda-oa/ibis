@@ -35,6 +35,18 @@ To build the stylesheet once without starting the watcher, run this inside the c
 npm run css:build
 ```
 
+### Running tests
+
+Use the Poe tasks from the repository root inside the dev container:
+
+- `uv run poe unittests` — fast unit tests; no FOLIO instance required.
+- `uv run poe integrationtests` — opt-in integration tests against the
+  disposable FOLIO test stack. Without `FOLIO_TEST_BASE_URL`, these tests skip.
+- `uv run poe alltests` — all tests.
+
+The integration tier is not part of the default unit run. See
+`docs/plans/2026-11-24-folio-test-stack.md` for the test-stack setup.
+
 ### Pre-commit configuration
 
 IBIS uses a strict `pre-commit` configuration that runs checks before allowing a commit:
