@@ -1,0 +1,120 @@
+{
+  "organizations": [
+    {
+      "code": "MGNP",
+      "id": "f0fb6130-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Magnolia Press"
+    },
+    {
+      "code": "ZSUSANBA$*",
+      "id": "15fb695a-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Susan Bach Books (Brazil)"
+    },
+    {
+      "code": "SREBSCO",
+      "id": "50fb6ae0-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "EBSCO SUBSCRIPTION SERVICES"
+    },
+    {
+      "code": "consortia1",
+      "id": "80fb5168-cdf1-11e8-a8d5-c2801f1b9f21",
+      "name": "Bibsam"
+    },
+    {
+      "code": "TAFG",
+      "id": "12fb63b0-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Taylor & Francis Group, LLC "
+    },
+    {
+      "code": "consortia2",
+      "id": "80fb5168-cdf1-11e8-a8d5-c2801f1b9f22",
+      "name": "Minuteman Library"
+    },
+    {
+      "code": "HARRA",
+      "id": "c0fb5956-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Otto Harrassowitz GmbH & Co. KG"
+    },
+    {
+      "code": "ZROCO$",
+      "id": "14fb6608-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Ro*Co films"
+    },
+    {
+      "code": "USGS",
+      "id": "13fb64dc-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "United States Geological Survey"
+    },
+    {
+      "code": "GOBI",
+      "id": "d0fb5aa0-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "GOBI Library Solutions"
+    },
+    {
+      "code": "ACSO",
+      "id": "80fb5168-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "American Chemical Society"
+    },
+    {
+      "code": "AMAZ",
+      "id": "e0fb5df2-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Amazon.com"
+    },
+    {
+      "code": "SJEAN",
+      "id": "60fb4bfa-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Jean Simmons"
+    },
+    {
+      "code": "ALEXS",
+      "id": "11fb627a-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Alexander Street Press"
+    },
+    {
+      "code": "SLM",
+      "id": "9304bb1e-cbfb-4db8-a1ca-2c16079f0a3d",
+      "name": "Soulman"
+    },
+    {
+      "code": "JAS",
+      "id": "7df72a2b-cdc7-419f-80ff-7f6ab349fd34",
+      "name": "James, Ada"
+    },
+    {
+      "code": "QCO",
+      "id": "d4fde8d9-24b2-4bea-8c7b-bebb01e99e8c",
+      "name": "Quad Corporation"
+    },
+    {
+      "code": "NAXO",
+      "id": "70fb4e66-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "name": "Naxos of America, Inc."
+    },
+    {
+      "code": "LOP",
+      "id": "edafbc2c-60fc-4633-ba4b-81d36ed65a78",
+      "name": "Lopez, Cheryl"
+    },
+    {
+      "code": "CAC",
+      "id": "b3351a99-25aa-40c7-9a33-be73aa6ed341",
+      "name": "Cruise Acoustics"
+    },
+    {
+      "code": "content_provider1",
+      "id": "80fb5168-cdf1-11e8-a8d5-c2801f1b9f23",
+      "name": "Royal Society of Chemistry"
+    },
+    {
+      "code": "GLD",
+      "id": "7c2d0697-b619-40ab-9b6f-590e6964daa8",
+      "name": "Gold Limited"
+    },
+    {
+      "code": "GNT",
+      "id": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "name": "Gnome Technologies"
+    }
+  ],
+  "totalRecords": 23
+}

@@ -1,0 +1,1248 @@
+{
+  "poLines": [
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 100.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 100.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [],
+      "fundDistribution": [
+        {
+          "code": "USHIST",
+          "distributionType": "percentage",
+          "fundId": "65032151-39a5-4cef-8810-5350eb316300",
+          "value": 50.0
+        },
+        {
+          "code": "ASIAHIST",
+          "distributionType": "percentage",
+          "fundId": "55f48dc6-efa7-4cfe-bc7c-4786efe493e3",
+          "value": 50.0
+        }
+      ],
+      "id": "4e5f6a7b-8c9d-4e0f-8a2b-3c4d5e6f7a8b",
+      "isPackage": true,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:03.010+00:00",
+        "updatedDate": "2026-11-10T10:43:03.010+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineNumber": "100485-1",
+      "purchaseOrderId": "3d4e5f6a-7b8c-4d9e-8f1a-2b3c4d5e6f7a",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "Reference Book Collection Package"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": true,
+      "claimingActive": true,
+      "claimingInterval": 10,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 20.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 20.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": true,
+        "productIds": [
+          {
+            "productId": "1234-5678",
+            "productIdType": "913300b2-03ed-469a-8179-c1092c991227"
+          }
+        ],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [],
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "a7b8c9d0-e1f2-4a3b-8c5d-6e7f8a9b0c1d",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:03.102+00:00",
+        "updatedDate": "2026-11-10T10:43:03.102+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineNumber": "100483-1",
+      "purchaseOrderId": "f6a7b8c9-d0e1-4f2a-8b4c-5d6e7f8a9b0c",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "Journal of Library Science"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 25.0,
+        "listUnitPriceElectronic": 25.0,
+        "poLineEstimatedPrice": 50.0,
+        "quantityElectronic": 1,
+        "quantityPhysical": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [
+        "60fb4bfa-cdf1-11e8-a8d5-f2801f1b9fd1"
+      ],
+      "eresource": {
+        "accessProvider": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+        "activated": false,
+        "createInventory": "Instance, Holding",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "trial": false
+      },
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "9d0e1f2a-3b4c-4d5e-8f7a-8b9c0d1e2f3a",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 2,
+          "quantityElectronic": 1,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:03.218+00:00",
+        "updatedDate": "2026-11-10T10:43:03.218+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "P/E Mix",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineNumber": "100486-1",
+      "purchaseOrderId": "8c9d0e1f-2a3b-4c4d-8e6f-7a8b9c0d1e2f",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "Interesting Times"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "09c6ed1b-3984-4d9a-8f9b-e1200b68b61c",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": true,
+      "claimingActive": true,
+      "claimingInterval": 10,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 20.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 20.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": true,
+        "productIds": [
+          {
+            "productId": "0747-0088",
+            "productIdType": "913300b2-03ed-469a-8179-c1092c991227"
+          }
+        ],
+        "subscriptionInterval": 0
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "First edition",
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "encumbrance": "eb506834-6c70-4239-8d1a-6414a5b08014",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "791defcf-3248-4424-bbd6-2bc4db3dd2ea",
+      "isPackage": true,
+      "locations": [
+        {
+          "locationId": "758258bc-ecc1-41b8-abca-f7b610822ffd",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:03.258+00:00",
+        "updatedDate": "2026-11-10T10:43:03.258+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialSupplier": "e0fb5df2-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineDescription": "",
+      "poLineNumber": "100468-1",
+      "publicationDate": "1915",
+      "publisher": "American Bar Association",
+      "purchaseOrderId": "37dd39ef-9111-4c77-9aa4-3574152839bc",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "ABA Journal Package",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "0a79add6-f1a3-44f8-b75d-092c0b729286",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [
+        {
+          "claimed": false,
+          "grace": 0
+        }
+      ],
+      "collection": false,
+      "contributors": [
+        {
+          "contributor": "Antoniou, Grigoris",
+          "contributorNameTypeId": "2b94c631-fca9-4892-a730-03ee529ffe2a"
+        },
+        {
+          "contributor": "Van Harmelen, Frank",
+          "contributorNameTypeId": "2b94c631-fca9-4892-a730-03ee529ffe2a"
+        }
+      ],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 21.0,
+        "discountType": "percentage",
+        "listUnitPrice": 200.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 316.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 2
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "0262012103",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422"
+          },
+          {
+            "productId": "9780262012102",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422",
+            "qualifier": "(hardcover)"
+          }
+        ],
+        "receivingNote": "2 copies",
+        "subscriptionInterval": 0
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "First edition",
+      "fundDistribution": [
+        {
+          "code": "USHIST",
+          "distributionType": "percentage",
+          "encumbrance": "eb506834-6c70-4239-8d1a-6414a5b08013",
+          "fundId": "65032151-39a5-4cef-8810-5350eb316300",
+          "value": 100.0
+        }
+      ],
+      "id": "647c1dca-b9bf-47af-8456-bfb6dfef9eee",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "b241764c-1466-4e1d-a028-1a3684a5da87",
+          "quantity": 2,
+          "quantityElectronic": 0,
+          "quantityPhysical": 2
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.284+00:00",
+        "updatedDate": "2026-11-10T10:43:04.284+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialSupplier": "14fb6608-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "receiptDue": "2018-07-31T00:00:00.000+00:00",
+        "volumes": [
+          "vol. 0"
+        ]
+      },
+      "poLineDescription": "",
+      "poLineNumber": "101125-1",
+      "publicationDate": "2004",
+      "publisher": "MIT Press",
+      "purchaseOrderId": "9447d062-89ec-486e-a14b-572f3efb9f8c",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "giftsubscription",
+          "important"
+        ]
+      },
+      "titleOrPackage": "A semantic web primer",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "800b2f19-7134-4408-8145-3b04697b7de7",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [
+        {
+          "claimed": true,
+          "grace": 0
+        }
+      ],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 20.0,
+        "discountType": "amount",
+        "listUnitPrice": 500.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 2980.0,
+        "quantityElectronic": 1,
+        "quantityPhysical": 6
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "0552142352",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422"
+          },
+          {
+            "productId": "9780552142352",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422"
+          }
+        ],
+        "receivingNote": "",
+        "subscriptionFrom": "2018-07-20T00:00:00.000+00:00",
+        "subscriptionInterval": 1095,
+        "subscriptionTo": "2021-07-19T00:00:00.000+00:00"
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "First edition",
+      "eresource": {
+        "accessProvider": "14fb6608-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "activated": false,
+        "activationDue": 1,
+        "createInventory": "Instance, Holding",
+        "expectedActivation": "2019-07-20T00:00:00.000+00:00",
+        "materialType": "615b8413-82d5-4203-aa6e-e37984cb5ac3",
+        "trial": true,
+        "userLimit": "0"
+      },
+      "fundDistribution": [
+        {
+          "code": "USHIST",
+          "distributionType": "percentage",
+          "encumbrance": "e1a607b4-2ed3-4bd9-9c1e-3726737d5425",
+          "fundId": "65032151-39a5-4cef-8810-5350eb316300",
+          "value": 50.0
+        },
+        {
+          "code": "EUROHIST",
+          "distributionType": "percentage",
+          "encumbrance": "6268d1e5-00c4-4ba7-86ff-c3eeb44886ea",
+          "fundId": "e9285a1c-1dfc-4380-868c-e74073003f43",
+          "value": 50.0
+        }
+      ],
+      "id": "baec48dd-1594-2712-be8f-de336bc83fcc",
+      "isPackage": true,
+      "locations": [
+        {
+          "locationId": "f34d27c6-a8eb-461b-acd6-5dea81771e70",
+          "quantity": 2,
+          "quantityElectronic": 1,
+          "quantityPhysical": 1
+        },
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        },
+        {
+          "locationId": "b241764c-1466-4e1d-a028-1a3684a5da87",
+          "quantity": 4,
+          "quantityElectronic": 0,
+          "quantityPhysical": 4
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.919+00:00",
+        "updatedDate": "2026-11-10T10:43:04.919+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "P/E Mix",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialSupplier": "70fb4e66-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "5ee11d91-f7e8-481d-b079-65d708582ccc",
+        "receiptDue": "2018-08-19T00:00:00.000+00:00",
+        "volumes": [
+          "vol. 1"
+        ]
+      },
+      "poLineDescription": "",
+      "poLineNumber": "52590-1",
+      "purchaseOrderId": "0610be6d-0ddd-494b-b867-19f63d8b5d6d",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "membership"
+        ]
+      },
+      "titleOrPackage": "Interesting Times",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "d4225afd-c449-4034-9847-1a43aa35d78e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": true,
+      "claimingActive": false,
+      "claims": [
+        {
+          "claimed": false,
+          "grace": 0
+        }
+      ],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 13.0,
+        "currency": "USD",
+        "discount": 37.0,
+        "discountType": "percentage",
+        "listUnitPrice": 900.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 580.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "customFields": {
+        "membership": "opt_0"
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "9781450351430",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422"
+          }
+        ],
+        "receivingNote": "start with v. 162",
+        "subscriptionFrom": "2018-07-01T00:00:00.000+00:00",
+        "subscriptionInterval": 1095,
+        "subscriptionTo": "2021-06-30T00:00:00.000+00:00"
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "First edition",
+      "fundDistribution": [
+        {
+          "code": "STATE-SUBN",
+          "distributionType": "percentage",
+          "encumbrance": "eb506834-6c70-4239-8d1a-6414a5b08011",
+          "fundId": "e54b1f4d-7d05-4b1a-9368-3c36b75d8ac6",
+          "value": 100.0
+        }
+      ],
+      "id": "ee0b9edb-5508-5f3e-a33b-0adb42fdcdc5",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:03.300+00:00",
+        "updatedDate": "2026-11-10T10:43:03.300+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialSupplier": "12fb63b0-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "1a54b431-2e4f-452d-9cae-9cee66c9a892",
+        "receiptDue": "2018-07-31T00:00:00.000+00:00",
+        "volumes": [
+          "vol. 0"
+        ]
+      },
+      "poLineDescription": "",
+      "poLineNumber": "101101-1",
+      "publicationDate": "2018",
+      "publisher": "SAGE",
+      "purchaseOrderId": "589a6016-3463-49f6-8aa2-dc315d0665fd",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": []
+      },
+      "titleOrPackage": "The city post-modernity edited by Alan Latham",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "6bbc890c-0fa9-4ab3-802a-471ee18f72d5",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [
+        {
+          "claimed": false,
+          "grace": 0
+        }
+      ],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 14.1,
+        "discountType": "percentage",
+        "listUnitPrice": 240.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 412.32,
+        "quantityElectronic": 0,
+        "quantityPhysical": 2
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "9781868885015",
+            "productIdType": "8261054f-be78-422d-bd51-4ed9f33c3422"
+          }
+        ],
+        "receivingNote": "v. 1-6 in 10 parts",
+        "subscriptionInterval": 0
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "Second edition",
+      "fundDistribution": [
+        {
+          "code": "STATE-MONOSER",
+          "distributionType": "percentage",
+          "encumbrance": "eb506834-6c70-4239-8d1a-6414a5b08010",
+          "fundId": "bbd4a5e1-c9f3-44b9-bfdf-d184e04f0ba0",
+          "value": 100.0
+        }
+      ],
+      "id": "b9cc5473-bb40-1d61-afc0-d3a5ba0ed0a8",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.218+00:00",
+        "updatedDate": "2026-11-10T10:43:04.218+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding",
+        "materialSupplier": "50fb6ae0-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "receiptDue": "2018-08-31T00:00:00.000+00:00",
+        "volumes": [
+          "vol. 6"
+        ]
+      },
+      "poLineDescription": "",
+      "poLineNumber": "101113-1",
+      "publicationDate": "2018",
+      "publisher": "SAGE",
+      "purchaseOrderId": "55b97a4a-6601-4488-84e1-8b0d47a3f523",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": []
+      },
+      "titleOrPackage": "The city post-modernity edited by Alan Latham",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 10.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 10.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [],
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "e5f6a7b8-c9d0-4e1f-8a3b-4c5d6e7f8a9b",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.759+00:00",
+        "updatedDate": "2026-11-10T10:43:04.759+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineNumber": "101127-1",
+      "purchaseOrderId": "d4e5f6a7-b8c9-4d0e-8f2a-3b4c5d6e7f8a",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "Reference Manual Title"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": true,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 0.0,
+        "listUnitPriceElectronic": 20.0,
+        "poLineEstimatedPrice": 20.0,
+        "quantityElectronic": 1,
+        "quantityPhysical": 0
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "2345-6789",
+            "productIdType": "913300b2-03ed-469a-8179-c1092c991227"
+          }
+        ],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [],
+      "eresource": {
+        "accessProvider": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+        "activated": false,
+        "createInventory": "Instance, Holding",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "trial": false
+      },
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "470ff1dd-937a-4195-bf9e-06bcfcd135df",
+          "quantity": 1,
+          "quantityElectronic": 1,
+          "quantityPhysical": 0
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.085+00:00",
+        "updatedDate": "2026-11-10T10:43:04.085+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Electronic Resource",
+      "paymentStatus": "Pending",
+      "poLineNumber": "100484-1",
+      "purchaseOrderId": "0a1b2c3d-4e5f-4a6b-8c8d-9e0f1a2b3c4d",
+      "receiptStatus": "Receipt Not Required",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "Journal of Digital Information"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 10.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 10.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [],
+        "subscriptionInterval": 0
+      },
+      "donorOrganizationIds": [],
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "fcd64ce1-6995-48f0-840e-89ffa2288371",
+          "quantity": 1,
+          "quantityElectronic": 0,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:04.517+00:00",
+        "updatedDate": "2026-11-10T10:43:04.517+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Pending",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialType": "d9acad2f-2aac-4b48-9097-e6ab85906b25",
+        "volumes": []
+      },
+      "poLineNumber": "101126-1",
+      "purchaseOrderId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "titleOrPackage": "ABA Journal"
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "agreementId": "09c6ed1b-3984-4d9a-8f9b-e1200b68b61c",
+      "automaticExport": false,
+      "cancellationRestriction": false,
+      "cancellationRestrictionNote": "",
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [
+        {
+          "claimed": false,
+          "grace": 0
+        }
+      ],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "additionalCost": 0.0,
+        "currency": "USD",
+        "discount": 0.0,
+        "discountType": "percentage",
+        "listUnitPrice": 0.0,
+        "listUnitPriceElectronic": 0.0,
+        "poLineEstimatedPrice": 0.0,
+        "quantityElectronic": 0,
+        "quantityPhysical": 2
+      },
+      "description": "",
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [
+          {
+            "productId": "0747-0088",
+            "productIdType": "913300b2-03ed-469a-8179-c1092c991227"
+          }
+        ],
+        "receivingNote": "",
+        "subscriptionInterval": 0
+      },
+      "donor": "",
+      "donorOrganizationIds": [],
+      "edition": "First edition",
+      "fundDistribution": [
+        {
+          "code": "UNIV-SUBN",
+          "distributionType": "percentage",
+          "encumbrance": "eb506834-6c70-4239-8d1a-6414a5b08014",
+          "fundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+          "value": 100.0
+        }
+      ],
+      "id": "556abc25-ebbf-3fb2-b478-1bfaff0af4dc",
+      "isPackage": false,
+      "locations": [
+        {
+          "locationId": "758258bc-ecc1-41b8-abca-f7b610822ffd",
+          "quantity": 2,
+          "quantityElectronic": 0,
+          "quantityPhysical": 2
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:05.078+00:00",
+        "updatedDate": "2026-11-10T10:43:05.078+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Other",
+      "paymentStatus": "Pending",
+      "physical": {
+        "materialSupplier": "e0fb5df2-cdf1-11e8-a8d5-f2801f1b9fd1",
+        "materialType": "dd0bf600-dbd9-44ab-9ff2-e2a61a6539f1",
+        "volumes": [
+          "vol. 1"
+        ]
+      },
+      "poLineDescription": "",
+      "poLineNumber": "81-1",
+      "publicationDate": "1915",
+      "publisher": "American Bar Association",
+      "purchaseOrderId": "c27e60f9-6361-44c1-976e-0c4821a33a7d",
+      "receiptStatus": "Pending",
+      "rush": false,
+      "searchLocationIds": [],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "tags": {
+        "tagList": [
+          "CatalogingRecords"
+        ]
+      },
+      "titleOrPackage": "ABA Journal",
+      "vendorDetail": {
+        "instructions": "",
+        "noteFromVendor": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "currency": "EUR",
+        "discountType": "percentage",
+        "listUnitPrice": 120.0,
+        "poLineEstimatedPrice": 120.0,
+        "quantityPhysical": 1
+      },
+      "customFields": {
+        "membership": "opt_1"
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": []
+      },
+      "donorOrganizationIds": [],
+      "fundDistribution": [
+        {
+          "code": "FUND-A",
+          "distributionType": "percentage",
+          "encumbrance": "251dcc19-e4e9-4903-892a-3739fc1b0a0d",
+          "fundId": "b6b57b63-b25b-4117-adaf-736c38834934",
+          "value": 100.0
+        }
+      ],
+      "id": "ad6d41b4-e819-4753-8d56-3075fed667d0",
+      "instanceId": "b8f31e46-dc92-4b1d-a1be-63f649e4bcdf",
+      "isPackage": false,
+      "locations": [
+        {
+          "holdingId": "6ef0c190-cd6a-498e-964b-07806ea945c3",
+          "quantity": 1,
+          "quantityPhysical": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-10T14:47:40.397+00:00",
+        "updatedDate": "2026-11-10T15:21:45.975+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Physical Resource",
+      "paymentStatus": "Fully Paid",
+      "physical": {
+        "createInventory": "Instance, Holding, Item",
+        "materialSupplier": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+        "materialType": "1a54b431-2e4f-452d-9cae-9cee66c9a892",
+        "volumes": []
+      },
+      "poLineNumber": "10000-1",
+      "purchaseOrderId": "e0711a1f-f699-4d22-b4ee-ce448ca64f63",
+      "receiptDate": "2026-11-10T15:16:25.596+00:00",
+      "receiptStatus": "Fully Received",
+      "rush": false,
+      "searchLocationIds": [
+        "a6da26e6-b922-4a75-8e29-543f440cf827"
+      ],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "titleOrPackage": "Fancy book title",
+      "vendorDetail": {
+        "instructions": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    },
+    {
+      "acquisitionMethod": "df26d81b-9d63-4ff8-bf41-49bf75cfa70e",
+      "automaticExport": false,
+      "checkinItems": false,
+      "claimingActive": false,
+      "claims": [],
+      "collection": false,
+      "contributors": [],
+      "cost": {
+        "currency": "EUR",
+        "discountType": "percentage",
+        "listUnitPriceElectronic": 1500.0,
+        "poLineEstimatedPrice": 1500.0,
+        "quantityElectronic": 1
+      },
+      "details": {
+        "isAcknowledged": false,
+        "isBinderyActive": false,
+        "productIds": [],
+        "subscriptionFrom": "2026-01-01T00:00:00.000+00:00",
+        "subscriptionInterval": 3
+      },
+      "donorOrganizationIds": [],
+      "eresource": {
+        "accessProvider": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+        "activated": false,
+        "createInventory": "Instance, Holding",
+        "trial": false
+      },
+      "fundDistribution": [
+        {
+          "code": "FUND-B",
+          "distributionType": "percentage",
+          "encumbrance": "7f523b13-8bb8-40d3-9525-60f6e5f37dee",
+          "fundId": "c5683041-4cbb-414c-90fa-dc54fc9f236b",
+          "value": 100.0
+        }
+      ],
+      "id": "b8a98be8-876a-48a6-aca9-b0d63e8d21c8",
+      "instanceId": "cbb29688-c01f-4826-9232-2346c81f9685",
+      "isPackage": false,
+      "locations": [
+        {
+          "holdingId": "e6f1470c-94c0-4cfc-999e-658a710d3122",
+          "quantity": 1,
+          "quantityElectronic": 1
+        }
+      ],
+      "metadata": {
+        "createdDate": "2026-11-11T16:40:15.512+00:00",
+        "updatedDate": "2026-11-11T16:40:50.353+00:00"
+      },
+      "multiYearPayment": false,
+      "orderFormat": "Electronic Resource",
+      "paymentStatus": "Ongoing",
+      "poLineNumber": "10002-1",
+      "purchaseOrderId": "32771a98-556e-4f19-9c43-30e9f910bdbd",
+      "receiptStatus": "Ongoing",
+      "rush": false,
+      "searchLocationIds": [
+        "a6da26e6-b922-4a75-8e29-543f440cf827"
+      ],
+      "source": "User",
+      "suppressInstanceFromDiscovery": false,
+      "titleOrPackage": "Fancy Subscription",
+      "vendorDetail": {
+        "instructions": "",
+        "referenceNumbers": [],
+        "vendorAccount": ""
+      }
+    }
+  ],
+  "totalRecords": 14
+}

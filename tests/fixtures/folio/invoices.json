@@ -1,0 +1,72 @@
+{
+  "invoices": [
+    {
+      "acqUnitIds": [],
+      "adjustments": [],
+      "adjustmentsTotal": 0.0,
+      "approvalDate": "2026-11-10T15:19:50.105+00:00",
+      "batchGroupId": "2a2cb998-1437-41d1-88ad-01930aaeadd5",
+      "chkSubscriptionOverlap": true,
+      "currency": "EUR",
+      "enclosureNeeded": false,
+      "exchangeRate": 1.1193,
+      "exportToAccounting": false,
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "folioInvoiceNo": "10000",
+      "id": "bbf9dbc1-37c1-4a19-b648-69fada27a184",
+      "invoiceDate": "2026-11-10T00:00:00.000+00:00",
+      "metadata": {
+        "createdDate": "2026-11-10T15:18:56.201+00:00",
+        "updatedDate": "2026-11-10T15:21:46.103+00:00"
+      },
+      "nextInvoiceLineNumber": 2,
+      "operationMode": "MULTIPLY",
+      "paymentDate": "2026-11-10T15:21:45.270+00:00",
+      "paymentMethod": "Bank Draft",
+      "poNumbers": [
+        "10000"
+      ],
+      "source": "User",
+      "status": "Paid",
+      "subTotal": 120.0,
+      "total": 120.0,
+      "vendorId": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "vendorInvoiceNo": "GNT-2026-001",
+      "voucherNumber": "0"
+    },
+    {
+      "acqUnitIds": [],
+      "adjustments": [],
+      "adjustmentsTotal": 0.0,
+      "approvalDate": "2026-11-11T16:43:19.831+00:00",
+      "batchGroupId": "2a2cb998-1437-41d1-88ad-01930aaeadd5",
+      "chkSubscriptionOverlap": true,
+      "currency": "EUR",
+      "enclosureNeeded": false,
+      "exchangeRate": 1.1127,
+      "exportToAccounting": false,
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "folioInvoiceNo": "10001",
+      "id": "0be561c7-2e2d-4cdd-8475-c75f448a2c6c",
+      "invoiceDate": "2026-11-11T00:00:00.000+00:00",
+      "metadata": {
+        "createdDate": "2026-11-11T16:42:35.928+00:00",
+        "updatedDate": "2026-11-11T16:43:21.243+00:00"
+      },
+      "nextInvoiceLineNumber": 2,
+      "operationMode": "MULTIPLY",
+      "paymentMethod": "Bank Draft",
+      "poNumbers": [
+        "10002"
+      ],
+      "source": "User",
+      "status": "Approved",
+      "subTotal": 1500.0,
+      "total": 1500.0,
+      "vendorId": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "vendorInvoiceNo": "12345",
+      "voucherNumber": "1"
+    }
+  ],
+  "totalRecords": 2
+}

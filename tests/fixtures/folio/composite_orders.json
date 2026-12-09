@@ -1,0 +1,378 @@
+{
+  "purchaseOrders": [
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "3d4e5f6a-7b8c-4d9e-8f1a-2b3c4d5e6f7a",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:00.915+00:00",
+        "updatedDate": "2026-11-10T10:43:00.915+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "100485",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [
+        "0ebb1f7d-983f-3026-8a4c-5318e0ebc041"
+      ],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "f6a7b8c9-d0e1-4f2a-8b4c-5d6e7f8a9b0c",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:00.996+00:00",
+        "updatedDate": "2026-11-10T10:43:00.996+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": false,
+        "renewalDate": "2026-06-01T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "100483",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "0a1b2c3d-4e5f-4a6b-8c8d-9e0f1a2b3c4d",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.105+00:00",
+        "updatedDate": "2026-11-10T10:43:01.105+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": false,
+        "renewalDate": "2026-06-01T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "100484",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [
+        "0ebb1f7d-983f-3026-8a4c-5318e0ebc041"
+      ],
+      "approvalDate": "2025-05-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "37dd39ef-9111-4c77-9aa4-3574152839bc",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.253+00:00",
+        "updatedDate": "2026-11-10T10:43:01.253+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": false,
+        "renewalDate": "2025-09-01T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "100468",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "e0fb5df2-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "8c9d0e1f-2a3b-4c4d-8e6f-7a8b9c0d1e2f",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.271+00:00",
+        "updatedDate": "2026-11-10T10:43:01.271+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "100486",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "d4e5f6a7-b8c9-4d0e-8f2a-3b4c5d6e7f8a",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.864+00:00",
+        "updatedDate": "2026-11-10T10:43:01.864+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "101127",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approved": false,
+      "id": "55b97a4a-6601-4488-84e1-8b0d47a3f523",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.882+00:00",
+        "updatedDate": "2026-11-10T10:43:01.882+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": false,
+        "renewalDate": "2019-04-09T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "101113",
+      "reEncumber": false,
+      "vendor": "d0fb5aa0-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2018-07-30T00:00:00.000+00:00",
+      "approved": true,
+      "customFields": {
+        "externalOrderNumber": "ABC123"
+      },
+      "id": "589a6016-3463-49f6-8aa2-dc315d0665fd",
+      "manualPo": true,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:01.709+00:00",
+        "updatedDate": "2026-11-10T10:43:01.709+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": true,
+        "renewalDate": "2019-04-09T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "101101",
+      "reEncumber": false,
+      "vendor": "14fb6608-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2025-06-01T00:00:00.000+00:00",
+      "approved": true,
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:02.055+00:00",
+        "updatedDate": "2026-11-10T10:43:02.055+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "101126",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "reference"
+        ]
+      },
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    },
+    {
+      "acqUnitIds": [],
+      "approved": false,
+      "id": "cf4bfd64-e609-4ecb-b3e6-7a5a1ced1645",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:02.062+00:00",
+        "updatedDate": "2026-11-10T10:43:02.062+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [
+        "DVD plus 3 years streaming"
+      ],
+      "orderType": "One-Time",
+      "poNumber": "313110",
+      "reEncumber": false,
+      "vendor": "c0fb5956-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [
+        "0ebb1f7d-983f-3026-8a4c-5318e0ebc041"
+      ],
+      "approved": false,
+      "id": "9447d062-89ec-486e-a14b-572f3efb9f8c",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:02.114+00:00",
+        "updatedDate": "2026-11-10T10:43:02.114+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "101125",
+      "reEncumber": false,
+      "vendor": "13fb64dc-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approved": false,
+      "id": "0610be6d-0ddd-494b-b867-19f63d8b5d6d",
+      "manualPo": false,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:02.220+00:00",
+        "updatedDate": "2026-11-10T10:43:02.220+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [
+        "2 titles received: Publication and London topographical record"
+      ],
+      "orderType": "One-Time",
+      "poNumber": "52590",
+      "reEncumber": false,
+      "vendor": "f0fb6130-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approved": false,
+      "id": "c27e60f9-6361-44c1-976e-0c4821a33a7d",
+      "manualPo": true,
+      "metadata": {
+        "createdDate": "2026-11-10T10:43:02.215+00:00",
+        "updatedDate": "2026-11-10T10:43:02.215+00:00"
+      },
+      "nextPolNumber": 1,
+      "notes": [
+        "Cataloging record service"
+      ],
+      "ongoing": {
+        "interval": 365,
+        "isSubscription": true,
+        "manualRenewal": true,
+        "renewalDate": "2019-04-09T00:00:00.000+00:00",
+        "reviewPeriod": 30
+      },
+      "orderType": "Ongoing",
+      "poNumber": "81",
+      "reEncumber": true,
+      "tags": {
+        "tagList": [
+          "important"
+        ]
+      },
+      "vendor": "e0fb5df2-cdf1-11e8-a8d5-f2801f1b9fd1",
+      "workflowStatus": "Pending"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2026-11-10T15:12:38.999+00:00",
+      "approved": false,
+      "closeReason": {
+        "reason": "Complete"
+      },
+      "dateOrdered": "2026-11-10T15:12:38.999+00:00",
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "id": "e0711a1f-f699-4d22-b4ee-ce448ca64f63",
+      "metadata": {
+        "createdDate": "2026-11-10T14:27:28.663+00:00",
+        "updatedDate": "2026-11-10T15:21:47.123+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "orderType": "One-Time",
+      "poNumber": "10000",
+      "reEncumber": true,
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Closed"
+    },
+    {
+      "acqUnitIds": [],
+      "approvalDate": "2026-11-11T16:40:44.490+00:00",
+      "approved": false,
+      "dateOrdered": "2026-11-11T16:40:44.492+00:00",
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "id": "32771a98-556e-4f19-9c43-30e9f910bdbd",
+      "metadata": {
+        "createdDate": "2026-11-11T16:36:10.714+00:00",
+        "updatedDate": "2026-11-11T16:40:50.445+00:00"
+      },
+      "nextPolNumber": 2,
+      "notes": [],
+      "ongoing": {
+        "interval": 4,
+        "isSubscription": true,
+        "manualRenewal": false,
+        "renewalDate": "2026-01-01T00:00:00.000+00:00"
+      },
+      "orderType": "Ongoing",
+      "poNumber": "10002",
+      "reEncumber": true,
+      "vendor": "c428b467-7cec-45e1-8f8a-9a46d00181ff",
+      "workflowStatus": "Open"
+    }
+  ],
+  "totalRecords": 15
+}

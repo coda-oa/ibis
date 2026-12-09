@@ -1,0 +1,133 @@
+{
+  "fiscalYears": [
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2022",
+      "currency": "USD",
+      "description": "Fiscal year for 2022",
+      "id": "a06a95ef-5a96-4839-a2d9-ac484a25c261",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:24.790+00:00",
+        "updatedDate": "2026-11-10T10:42:24.790+00:00"
+      },
+      "name": "Fiscal Year 2022",
+      "periodEnd": "2022-12-31T23:59:59.000+00:00",
+      "periodStart": "2022-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2023",
+      "currency": "USD",
+      "description": "Fiscal year for 2023",
+      "id": "0bb73cfd-9251-44ce-a7de-3ef16875ba6a",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:24.875+00:00",
+        "updatedDate": "2026-11-10T10:42:24.875+00:00"
+      },
+      "name": "Fiscal Year 2023",
+      "periodEnd": "2023-12-31T23:59:59.000+00:00",
+      "periodStart": "2023-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2020",
+      "currency": "USD",
+      "description": "Fiscal year for 2020",
+      "id": "78110b4e-2f8e-4eef-81ee-3058c0c7a9ee",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.020+00:00",
+        "updatedDate": "2026-11-10T10:42:25.020+00:00"
+      },
+      "name": "Fiscal Year 2020",
+      "periodEnd": "2020-12-31T23:59:59.000+00:00",
+      "periodStart": "2020-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2021",
+      "currency": "USD",
+      "description": "Fiscal year for 2021",
+      "id": "684b5dc5-92f6-4db7-b996-b549d88f5e4e",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.089+00:00",
+        "updatedDate": "2026-11-10T10:42:25.089+00:00"
+      },
+      "name": "Fiscal Year 2021",
+      "periodEnd": "2021-12-31T23:59:59.000+00:00",
+      "periodStart": "2021-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2025",
+      "currency": "USD",
+      "description": "Fiscal year for 2025",
+      "id": "43aba0df-70e4-435e-8463-d8f730d19e0b",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.175+00:00",
+        "updatedDate": "2026-11-10T10:42:25.175+00:00"
+      },
+      "name": "Fiscal Year 2025",
+      "periodEnd": "2025-12-31T23:59:59.000+00:00",
+      "periodStart": "2025-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2024",
+      "currency": "USD",
+      "description": "Fiscal year for 2024",
+      "id": "7a4c4d30-3b63-4102-8e2d-3ee5792d7d02",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.142+00:00",
+        "updatedDate": "2026-11-10T10:42:25.142+00:00"
+      },
+      "name": "Fiscal Year 2024",
+      "periodEnd": "2024-12-31T23:59:59.000+00:00",
+      "periodStart": "2024-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2027",
+      "currency": "USD",
+      "description": "Fiscal year for 2027",
+      "id": "37d34359-68a6-41b3-89c2-96bfb2cb2716",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.196+00:00",
+        "updatedDate": "2026-11-10T10:42:25.196+00:00"
+      },
+      "name": "Fiscal Year 2027",
+      "periodEnd": "2027-12-31T23:59:59.000+00:00",
+      "periodStart": "2027-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    },
+    {
+      "_version": 1,
+      "acqUnitIds": [],
+      "code": "FY2026",
+      "currency": "USD",
+      "description": "Fiscal year for 2026",
+      "id": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:25.320+00:00",
+        "updatedDate": "2026-11-10T10:42:25.320+00:00"
+      },
+      "name": "Fiscal Year 2026",
+      "periodEnd": "2026-12-31T23:59:59.000+00:00",
+      "periodStart": "2026-01-01T00:00:00.000+00:00",
+      "series": "FY"
+    }
+  ],
+  "totalRecords": 8
+}

@@ -1,0 +1,62 @@
+{
+  "acquisition_methods": {
+    "count": 13,
+    "warnings": []
+  },
+  "acquisition_units": {
+    "count": 1,
+    "warnings": []
+  },
+  "composite_orders": {
+    "count": 15,
+    "warnings": []
+  },
+  "encumbrances": {
+    "count": 8,
+    "warnings": []
+  },
+  "fiscal_years": {
+    "count": 8,
+    "warnings": []
+  },
+  "identifier_types": {
+    "count": 2,
+    "warnings": []
+  },
+  "instance_types": {
+    "count": 1,
+    "warnings": []
+  },
+  "instances": {
+    "count": 2,
+    "warnings": []
+  },
+  "invoice_lines": {
+    "count": 2,
+    "warnings": []
+  },
+  "invoices": {
+    "count": 2,
+    "warnings": []
+  },
+  "material_types": {
+    "count": 5,
+    "warnings": []
+  },
+  "modes_of_issuance": {
+    "count": 5,
+    "warnings": []
+  },
+  "order_lines": {
+    "count": 14,
+    "warnings": []
+  },
+  "organizations": {
+    "count": 23,
+    "warnings": []
+  },
+  "statistical_codes": {
+    "count": 0,
+    "warnings": []
+  }
+}

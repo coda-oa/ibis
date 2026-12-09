@@ -903,6 +903,11 @@ git commit -m "feat(plugin): add validated institution mapping configuration"
 
 ### Task 7: Add endpoint catalog and fixture capture
 
+> **Superseded 2026-12-08:** The initial fixtures are curated test data. The
+> capture tooling (`capture.py`, the capture script, and its test) was removed.
+> Keep `endpoints.py`, the fixture files, and their README; extend fixtures
+> manually with FOLIO-shaped records.
+
 **Files:**
 - Create: `ibis_folio/endpoints.py`
 - Create: `ibis_folio/capture.py`
@@ -1441,6 +1446,12 @@ git commit -m "feat(plugin): collect one paginated FOLIO snapshot"
 ---
 
 ### Task 10: Map inclusion and identity fields
+
+> **2026-12-09:** FOLIO's `productIdType` is a UUID, not a label. Add
+> `identifier_types` to `COLLECTIONS`/`FolioSnapshot` and resolve each
+> `productIdType` through it before looking up `IDENTIFIER_TYPES`.
+> `tests/fixtures/folio/identifier_types.json` already contains the ISBN/ISSN
+> records needed by the fixtures.
 
 **Files:**
 - Create: `ibis_folio/mapper/__init__.py`

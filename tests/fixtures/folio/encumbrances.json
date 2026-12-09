@@ -1,0 +1,233 @@
+{
+  "totalRecords": 8,
+  "transactions": [
+    {
+      "_version": 1,
+      "amount": 10.0,
+      "currency": "USD",
+      "description": "PO_Line: ABA Journal",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 10.0,
+        "orderStatus": "Open",
+        "orderType": "One-Time",
+        "reEncumber": true,
+        "sourcePoLineId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "sourcePurchaseOrderId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "status": "Unreleased",
+        "subscription": false
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+      "id": "e1261001-0001-4000-8000-000000000001",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 1,
+      "amount": 20.0,
+      "currency": "USD",
+      "description": "PO_Line: Journal of Library Science",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 20.0,
+        "orderStatus": "Open",
+        "orderType": "Ongoing",
+        "reEncumber": true,
+        "sourcePoLineId": "a7b8c9d0-e1f2-4a3b-8c5d-6e7f8a9b0c1d",
+        "sourcePurchaseOrderId": "f6a7b8c9-d0e1-4f2a-8b4c-5d6e7f8a9b0c",
+        "status": "Unreleased",
+        "subscription": true
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+      "id": "e1004831-0001-4000-8000-000000000001",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 1,
+      "amount": 20.0,
+      "currency": "USD",
+      "description": "PO_Line: Journal of Digital Information",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 20.0,
+        "orderStatus": "Open",
+        "orderType": "Ongoing",
+        "reEncumber": true,
+        "sourcePoLineId": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+        "sourcePurchaseOrderId": "0a1b2c3d-4e5f-4a6b-8c8d-9e0f1a2b3c4d",
+        "status": "Unreleased",
+        "subscription": true
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+      "id": "e1004841-0001-4000-8000-000000000001",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 1,
+      "amount": 50.0,
+      "currency": "USD",
+      "description": "PO_Line: Reference Book Collection Package",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 50.0,
+        "orderStatus": "Open",
+        "orderType": "One-Time",
+        "reEncumber": true,
+        "sourcePoLineId": "4e5f6a7b-8c9d-4e0f-8a2b-3c4d5e6f7a8b",
+        "sourcePurchaseOrderId": "3d4e5f6a-7b8c-4d9e-8f1a-2b3c4d5e6f7a",
+        "status": "Unreleased",
+        "subscription": false
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "65032151-39a5-4cef-8810-5350eb316300",
+      "id": "e1004851-0001-4000-8000-000000000001",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 1,
+      "amount": 50.0,
+      "currency": "USD",
+      "description": "PO_Line: Reference Book Collection Package",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 50.0,
+        "orderStatus": "Open",
+        "orderType": "One-Time",
+        "reEncumber": true,
+        "sourcePoLineId": "4e5f6a7b-8c9d-4e0f-8a2b-3c4d5e6f7a8b",
+        "sourcePurchaseOrderId": "3d4e5f6a-7b8c-4d9e-8f1a-2b3c4d5e6f7a",
+        "status": "Unreleased",
+        "subscription": false
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "55f48dc6-efa7-4cfe-bc7c-4786efe493e3",
+      "id": "e1004852-0002-4000-8000-000000000002",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 1,
+      "amount": 50.0,
+      "currency": "USD",
+      "description": "PO_Line: Interesting Times",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 50.0,
+        "orderStatus": "Open",
+        "orderType": "One-Time",
+        "reEncumber": true,
+        "sourcePoLineId": "9d0e1f2a-3b4c-4d5e-8f7a-8b9c0d1e2f3a",
+        "sourcePurchaseOrderId": "8c9d0e1f-2a3b-4c4d-8e6f-7a8b9c0d1e2f",
+        "status": "Unreleased",
+        "subscription": false
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "4428a37c-8bae-4f0d-865d-970d83d5ad55",
+      "id": "e1004861-0001-4000-8000-000000000001",
+      "metadata": {
+        "createdDate": "2026-11-10T10:42:35.234+00:00",
+        "updatedDate": "2026-11-10T10:42:35.234+00:00"
+      },
+      "source": "PoLine",
+      "sourceFiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 4,
+      "amount": 0.0,
+      "currency": "USD",
+      "encumbrance": {
+        "amountAwaitingPayment": 0.0,
+        "amountCredited": 0.0,
+        "amountExpended": 134.32,
+        "initialAmountEncumbered": 134.32,
+        "orderStatus": "Closed",
+        "orderType": "One-Time",
+        "reEncumber": true,
+        "sourcePoLineId": "ad6d41b4-e819-4753-8d56-3075fed667d0",
+        "sourcePurchaseOrderId": "e0711a1f-f699-4d22-b4ee-ce448ca64f63",
+        "status": "Released",
+        "subscription": false
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "b6b57b63-b25b-4117-adaf-736c38834934",
+      "id": "251dcc19-e4e9-4903-892a-3739fc1b0a0d",
+      "metadata": {
+        "createdDate": "2026-11-10T15:12:41.671+00:00",
+        "updatedDate": "2026-11-10T15:21:46.820+00:00"
+      },
+      "source": "PoLine",
+      "transactionType": "Encumbrance"
+    },
+    {
+      "_version": 2,
+      "amount": 0.0,
+      "currency": "USD",
+      "encumbrance": {
+        "amountAwaitingPayment": 1669.05,
+        "amountCredited": 0.0,
+        "amountExpended": 0.0,
+        "initialAmountEncumbered": 1669.05,
+        "orderStatus": "Open",
+        "orderType": "Ongoing",
+        "reEncumber": true,
+        "sourcePoLineId": "b8a98be8-876a-48a6-aca9-b0d63e8d21c8",
+        "sourcePurchaseOrderId": "32771a98-556e-4f19-9c43-30e9f910bdbd",
+        "status": "Released",
+        "subscription": true
+      },
+      "fiscalYearId": "0168e7fc-d0ef-4169-b6bf-16594a252b6d",
+      "fromFundId": "c5683041-4cbb-414c-90fa-dc54fc9f236b",
+      "id": "7f523b13-8bb8-40d3-9525-60f6e5f37dee",
+      "metadata": {
+        "createdDate": "2026-11-11T16:40:50.063+00:00",
+        "updatedDate": "2026-11-11T16:43:20.283+00:00"
+      },
+      "source": "PoLine",
+      "transactionType": "Encumbrance"
+    }
+  ]
+}
