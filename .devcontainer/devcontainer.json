@@ -19,7 +19,8 @@
             "path": "/bin/zsh"
           }
         },
-        "terminal.integrated.defaultProfile.linux": "zsh"
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "python.defaultInterpreterPath": "/opt/venv/bin/python"
       },
       "extensions": [
         "ms-python.python",

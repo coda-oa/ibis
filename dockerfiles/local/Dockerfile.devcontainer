@@ -41,11 +41,18 @@ RUN groupadd --gid 1000 dev-user \
         'setopt prompt_subst' \
         "PROMPT='%F{cyan}%~%f %F{green}\${vcs_info_msg_0_}%f %F{yellow}%#%f '" \
         > /home/dev-user/.zshrc \
-    && mkdir -p /app \
-    && chown dev-user:dev-user /app
+    && mkdir -p /app /opt/venv \
+    && chown dev-user:dev-user /app /opt/venv
 
 WORKDIR /app
 
 USER dev-user
 
-ENV PATH="/home/dev-user/.local/bin:${PATH}"
+# The venv lives outside /app so the source bind mount never shadows it.
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=0 \
+    PATH="/opt/venv/bin:/home/dev-user/.local/bin:${PATH}"
+
+# Dependency layer: rebuild only when the manifests change.
+COPY --chown=1000:1000 pyproject.toml uv.lock ./
+RUN uv sync --frozen
