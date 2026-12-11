@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="https://opencost.de">
+  <contract>
+    <contract_name>Example subscription</contract_name>
+    <institution>
+      <name>
+        <value>Example Library</value>
+        <type>full</type>
+      </name>
+    </institution>
+    <participation>
+      <from>2026-01-01</from>
+      <to>2026-12-31</to>
+    </participation>
+    <primary_identifier>
+      <value>ESAC-EXAMPLE</value>
+      <type>ESAC</type>
+    </primary_identifier>
+    <cost_data>
+      <invoice_group>
+        <invoices_period>
+          <from>2026-01-01</from>
+          <to>2026-12-31</to>
+        </invoices_period>
+        <invoice>
+          <dates>
+            <invoice>2026-01-15</invoice>
+          </dates>
+          <amounts_paid>
+            <amount_paid>
+              <currency>EUR</currency>
+              <amount>500.00</amount>
+              <cost_type>read</cost_type>
+              <payment_status>payment completed</payment_status>
+              <payment_method>bank transfer</payment_method>
+              <payment_model>flat rate</payment_model>
+              <original_currency>USD</original_currency>
+              <original_amount>525.00</original_amount>
+              <gl_account>5420001</gl_account>
+              <paying_unit>University Library</paying_unit>
+              <cost_centre>KST-2</cost_centre>
+              <transfer_reference>REF-2</transfer_reference>
+              <comment>Example contract</comment>
+              <processing_date>2026-01-20</processing_date>
+            </amount_paid>
+          </amounts_paid>
+        </invoice>
+        <group_id>GROUP-1</group_id>
+      </invoice_group>
+    </cost_data>
+  </contract>
+</data>

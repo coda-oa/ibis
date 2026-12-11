@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="https://opencost.de">
+  <publication>
+    <primary_identifier>
+      <id>
+        <value>9783110000000</value>
+        <type>isbn</type>
+      </id>
+    </primary_identifier>
+    <institution>
+      <name>
+        <value>Example Library</value>
+        <type>full</type>
+      </name>
+    </institution>
+    <publication_type>book</publication_type>
+    <cost_data>
+      <invoice>
+        <dates>
+          <invoice>2026-12-01</invoice>
+        </dates>
+        <amounts_paid>
+          <amount_paid>
+            <currency>EUR</currency>
+            <amount>100.00</amount>
+            <cost_type>other</cost_type>
+          </amount_paid>
+        </amounts_paid>
+      </invoice>
+    </cost_data>
+  </publication>
+</data>
