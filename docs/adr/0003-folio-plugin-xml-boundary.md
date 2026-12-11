@@ -6,7 +6,7 @@
 ## Context
 
 FOLIO does not support openCost. The translation of FOLIO orders, PO lines,
-invoices, and finance transactions into the IBIS `resource` schema could happen
+invoices, and finance transactions into the IBIS openCost schema could happen
 directly in the Django portal or in a separate plugin. The project proposal
 (AP 3.2) requires a separate, documented plugin that can serve as a reference
 for further data sources. At the same time, the portal should retain a generic
@@ -19,14 +19,15 @@ The FOLIO integration is implemented as an independent, **Django-free**
 
 - `ibis_folio/` contains the FOLIO client, mapping, snapshot, XML writer, and
   CLI/pipeline; it imports neither Django nor portal code.
-- The openCost XML document with `resource` entities is the only interface
-  contract between plugin and portal. The plugin validates before output; the
-  portal validates again on ingest against `opencost_ibis.xsd`.
+- The openCost XML document with `publication` and `contract` entities is the
+  only interface contract between plugin and portal. The plugin validates
+  before output; the portal validates again on ingest against the IBIS
+  openCost profile `opencost_ibis.xsd`.
 - The mapping in the plugin is the anti-corruption layer: FOLIO terms and
   structures end there; the XML writer and portal only know the
-  openCost-`resource` language.
-- The portal imports the XML through `config/actions/resource_import.py` into
-  the domain model. Only `config/actions/folio_adapter.py` imports concrete
+  openCost `publication`/`contract` language.
+- The portal imports the XML through an importer in `config/actions/` into the
+  domain model. Only `config/actions/folio_adapter.py` imports concrete
   `ibis_folio` types.
 - The plugin can later be extracted as a separate package or as a file/URL
   integration without a rewrite.
