@@ -29,9 +29,11 @@ Plan A must provide a stable local contract:
 - `FOLIO_TEST_BASE_URL` has no default and points at the dedicated test stack.
 - `FOLIO_TEST_TENANT`, `FOLIO_TEST_USERNAME`, and `FOLIO_TEST_PASSWORD` are
   provided by the stack bootstrap, not shared with the dev instance.
-- `tests/integration/folio_api.py` exposes a generic authenticated HTTP client.
+- `tests/integration/folio_api.py` exposes a generic authenticated HTTP client
+  with `get`, `post`, and `put`.
 - `scripts/seed_folio_baseline.py` creates baseline reference data
-  idempotently.
+  idempotently, including the `ISBN` identifier type. Plan C may request a
+  stable VAT adjustment reference; if so, Plan A exposes its lookup key.
 - A stack smoke test proves login and one read request work before Plan C runs.
 
 ## Preconditions
@@ -211,6 +213,11 @@ class FolioApi:
         response.raise_for_status()
         return response.json() if response.content else {}
 
+    def put(self, path: str, payload: dict) -> dict:
+        response = self.client.put(path, json=payload, headers=self.headers())
+        response.raise_for_status()
+        return response.json() if response.content else {}
+
     def close(self) -> None:
         self.client.close()
 
@@ -259,7 +266,13 @@ The seed must create or verify:
 - location;
 - instance type;
 - mode of issuance;
-- statistical code.
+- statistical code;
+- identifier type `ISBN` (required by Plan C's publication test).
+
+Plan C may also request an invoice adjustment configuration for its VAT test.
+If Plan C cannot create that adjustment through the pinned FOLIO API, add a
+stable VAT adjustment reference record here and expose its lookup key in the
+Plan A handoff. Do not hardcode FOLIO UUIDs in Plan C.
 
 Use stable, test-only identifiers and values. Do not modify existing records
 from another run.
@@ -275,7 +288,8 @@ The integration smoke test must read back each seeded record and assert its
 identifier. This is a contract test for Plan C; it does not sync IBIS data.
 
 **Acceptance:** a fresh stack plus `seed_folio_baseline.py` yields exactly the
-baseline records Plan C expects, and a second run is a no-op.
+baseline records Plan C expects, including the `ISBN` identifier type, and a
+second run is a no-op.
 
 ### Task A5: Document and hand off
 
