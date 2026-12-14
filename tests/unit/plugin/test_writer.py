@@ -14,6 +14,7 @@ from ibis_opencost.model import (
     PublicationPrimaryIdentifier,
 )
 from ibis_opencost.vocab import ContractPrimaryIdType
+
 from tests.unit.plugin.builders import (
     contract_with_invoice_group,
     publication_with_booking_fields,
