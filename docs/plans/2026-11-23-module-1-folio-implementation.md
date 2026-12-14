@@ -44,7 +44,6 @@ and final documentation are Plan C
 | Task 5: relogin and pagination | Done |
 | Task 6: publication-type and VAT mapping | **Done**; replaces the old resource mapping |
 | Task 7: endpoint catalog and fixtures | **Done**; capture tooling removed, fixtures curated |
-| Task 7a: conformance examples | **New**; current examples are stale |
 | Task 8: XML writer | Pending; rewrite for publication/contract |
 | Task 9: snapshot collection | Pending |
 | Task 10: inclusion and identity mapping | Pending; publication first |
@@ -68,9 +67,8 @@ target in the XML contract.
   the `data` migrations are removed.
 - `docs/xsd/opencost_ibis.xsd` and `docs/xsd/opencost_types_ibis.xsd` compile
   and represent the accepted profile.
-- `docs/examples/book-purchase.xml` and `docs/examples/journal-license.xml` are
-  currently stale. Task 7a replaces them before they are used as importer
-  fixtures.
+- The obsolete `docs/examples` discussion documents were removed. Valid
+  profile examples live under `tests/fixtures/opencost/`.
 - FOLIO is used only for curated fixtures in Plan B; unit tests never touch
   FOLIO.
 - Integration tests and the disposable FOLIO stack belong to Plan A/C and
@@ -332,65 +330,6 @@ The capture tooling is already removed. Keep:
 
 Fixtures are extended manually with FOLIO-shaped records. Do not add live
 capture back into Plan B.
-
----
-
-## Task 7a: Replace the stale conformance examples
-
-**Files:**
-- Modify: `docs/examples/book-purchase.xml`
-- Modify: `docs/examples/journal-license.xml`
-- Create: `tests/unit/plugin/test_examples.py`
-
-**Step 1: Write the failing test**
-
-```python
-from pathlib import Path
-
-import xmlschema
-
-ROOT = Path(__file__).parents[3]
-XSD = ROOT / "docs" / "xsd" / "opencost_ibis.xsd"
-
-
-def test__book_purchase_example__validates_against_profile():
-    raw = (ROOT / "docs" / "examples" / "book-purchase.xml").read_text()
-    xmlschema.XMLSchema(str(XSD)).validate(raw)
-
-
-def test__journal_license_example__validates_against_profile():
-    raw = (ROOT / "docs" / "examples" / "journal-license.xml").read_text()
-    xmlschema.XMLSchema(str(XSD)).validate(raw)
-```
-
-**Step 2: Verify RED**
-
-Expected: both examples fail because they contain `module`, `scope`, or an
-invalid primary identifier.
-
-**Step 3: Rewrite the examples**
-
-`book-purchase.xml`:
-
-- root `<data xmlns="https://opencost.de">`;
-- one `<publication>` with `publication_type` `book`;
-- primary identifier `<id>` with `isbn`;
-- institution name and optional ROR id;
-- direct `<invoice>` under `cost_data`, with net `amount_paid` and `vat`
-  (or no VAT if the example has no adjustment);
-- no `module`, `medium`, `scope`, `vendor`, or `resource` element.
-
-`journal-license.xml`:
-
-- one `<contract>` with `contract_name`, institution, participation dates,
-  `primary_identifier` type `opencostid` or `ESAC`;
-- `<invoice_group>` with `group_id`, `invoices_period`, and one invoice;
-- optional `<publication>` with `part_of_contract` referring to the contract;
-- no `scope`, `medium`, `module`, or `issn` primary identifier.
-
-**Step 4: Verify GREEN**
-
-`uv run pytest tests/unit/plugin/test_examples.py -v`
 
 ---
 
