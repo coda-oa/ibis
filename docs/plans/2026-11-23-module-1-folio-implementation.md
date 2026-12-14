@@ -42,7 +42,7 @@ and final documentation are Plan C
 | Task 3: contract dataclasses | Done; `PublicationData`, `ContractData` |
 | Task 4: FOLIO login | Done |
 | Task 5: relogin and pagination | Done |
-| Task 6: institution mapping configuration | **Superseded**; replaced by publication-type/VAT mapping |
+| Task 6: publication-type and VAT mapping | **Done**; replaces the old resource mapping |
 | Task 7: endpoint catalog and fixtures | **Done**; capture tooling removed, fixtures curated |
 | Task 7a: conformance examples | **New**; current examples are stale |
 | Task 8: XML writer | Pending; rewrite for publication/contract |
@@ -194,10 +194,49 @@ No action. Keep the tests green.
 **Files:**
 - Modify: `ibis_folio/mapping.py`
 - Modify: `config/ibis-mapping.yaml`
+- Create: `tests/fixtures/opencost/mapping-valid.yml`
+- Create: `tests/fixtures/opencost/mapping-invalid-unknown-level.yml`
+- Create: `tests/fixtures/opencost/mapping-invalid-non-string-target.yml`
 - Modify: `tests/unit/plugin/test_mapping.py`
 - Modify: `ibis_opencost/vocab.py` (remove legacy `ResourceType`/`Scope`)
 
 **Step 1: Write the failing tests**
+
+Each valid and invalid mapping is a real YAML file, so every test follows the
+production path: read file, parse YAML, normalize keys, resolve targets. One
+invalid file per error keeps the failure mode visible in the filename.
+
+`tests/fixtures/opencost/mapping-valid.yml`:
+
+```yaml
+publication_type:
+  statistical_code: {}
+  mode_of_issuance: {}
+  instance_type:
+    "Text": journal
+  material_type:
+    "  Buch  ": book
+vat:
+  adjustment_ids:
+    - adjustment-vat-1
+```
+
+`tests/fixtures/opencost/mapping-invalid-unknown-level.yml`:
+
+```yaml
+publication_type:
+  material_type:
+    Buch: book
+  nope: {}
+```
+
+`tests/fixtures/opencost/mapping-invalid-non-string-target.yml`:
+
+```yaml
+publication_type:
+  material_type:
+    Buch: [book]
+```
 
 ```python
 from pathlib import Path
@@ -206,47 +245,34 @@ import pytest
 
 from ibis_folio.mapping import MappingConfig
 
-YAML = """
-publication_type:
-  material_type:
-    "  Buch  ": book
-  instance_type:
-    "Text": journal
-vat:
-  adjustment_ids:
-    - adjustment-vat-1
-"""
+FIXTURES = Path(__file__).parents[2] / "fixtures" / "opencost"
+VALID_MAPPING = FIXTURES / "mapping-valid.yml"
+UNKNOWN_LEVEL_MAPPING = FIXTURES / "mapping-invalid-unknown-level.yml"
+NON_STRING_TARGET_MAPPING = FIXTURES / "mapping-invalid-non-string-target.yml"
 
 
-def test__mapping__normalizes_keys_and_reads_targets(tmp_path: Path):
-    path = tmp_path / "mapping.yaml"
-    path.write_text(YAML, encoding="utf-8")
-
-    mapping = MappingConfig.load(path)
+def test__mapping__normalizes_keys_and_reads_targets():
+    mapping = MappingConfig.load(VALID_MAPPING)
 
     assert mapping.lookup_publication_type("material_type", "buch") == "book"
     assert mapping.lookup_publication_type("instance_type", "text") == "journal"
 
 
-def test__mapping__vat_adjustment_is_recognized(tmp_path: Path):
-    path = tmp_path / "mapping.yaml"
-    path.write_text(YAML, encoding="utf-8")
-
-    mapping = MappingConfig.load(path)
+def test__mapping__vat_adjustment_is_recognized():
+    mapping = MappingConfig.load(VALID_MAPPING)
 
     assert mapping.is_vat_adjustment("adjustment-vat-1")
     assert not mapping.is_vat_adjustment("adjustment-other")
 
 
-def test__mapping__unknown_level__raises(tmp_path: Path):
-    path = tmp_path / "mapping.yaml"
-    path.write_text(
-        "publication_type:\n  material_type:\n    Buch: nope\n  nope: {}\n",
-        encoding="utf-8",
-    )
-
+def test__mapping__unknown_level__raises():
     with pytest.raises(ValueError, match="unknown publication_type level"):
-        MappingConfig.load(path)
+        MappingConfig.load(UNKNOWN_LEVEL_MAPPING)
+
+
+def test__mapping__non_string_target__raises():
+    with pytest.raises(TypeError, match="must be a string"):
+        MappingConfig.load(NON_STRING_TARGET_MAPPING)
 ```
 
 **Step 2: Verify RED**
