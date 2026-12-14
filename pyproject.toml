@@ -24,6 +24,7 @@ dev = [
     "pytest>=8.4",
     "pytest-django>=4.11",
     "ruff>=0.15.7",
+    "types-pyyaml>=6.0.12",
     "zensical>=0.0.70",
 ]
 

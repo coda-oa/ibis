@@ -1,28 +1,6 @@
 from enum import StrEnum
 
 
-# Legacy plugin mapping vocabularies. These classification dimensions are not
-# part of the current openCost profile; they remain until the FOLIO mapper is
-# rewritten for the publication/contract contract.
-class ResourceType(StrEnum):
-    BOOK = "book"
-    JOURNAL = "journal"
-    DATABASE = "database"
-    AGGREGATOR = "aggregator"
-    AV_MEDIUM = "av-medium"
-    NEWSPAPER = "newspaper"
-    LOOSE_LEAF = "loose-leaf"
-    MICROFORM = "microform"
-    CONSUMABLE = "consumable"
-    SERVICE = "service"
-    OTHER = "other"
-
-
-class Scope(StrEnum):
-    LOCAL = "local"
-    CONSORTIAL = "consortial"
-
-
 class PublicationCostType(StrEnum):
     GOLD_OA = "gold-oa"
     VAT = "vat"

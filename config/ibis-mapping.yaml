@@ -1,2 +1,7 @@
-resource_type: {}
-scope: {}
+publication_type:
+  statistical_code: {}
+  mode_of_issuance: {}
+  instance_type: {}
+  material_type: {}
+vat:
+  adjustment_ids: []

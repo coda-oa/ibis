@@ -1,0 +1,10 @@
+publication_type:
+  statistical_code: {}
+  mode_of_issuance: {}
+  instance_type:
+    "Text": journal
+  material_type:
+    "  Buch  ": book
+vat:
+  adjustment_ids:
+    - adjustment-vat-1
