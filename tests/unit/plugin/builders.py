@@ -17,11 +17,22 @@ from ibis_opencost.model import (
 )
 from ibis_opencost.vocab import (
     ContractCostType,
+    ContractPaymentModel,
     ContractPrimaryIdType,
+    InstitutionIdType,
+    InstitutionNameType,
+    PaymentStatus,
     PublicationCostType,
+    PublicationPrimaryIdType,
 )
 
 DEFAULT_INSTITUTION = Institution(name="Example Library")
+INSTITUTION_WITH_ROR = Institution(
+    name="Example Library",
+    name_type=InstitutionNameType.FULL,
+    id_value="https://ror.org/example",
+    id_type=InstitutionIdType.ROR,
+)
 DEFAULT_PUBLICATION_PRIMARY_IDENTIFIER = PublicationPrimaryIdentifier(
     bibliographic_information=BibliographicInformation(
         title="Example book",
@@ -73,6 +84,39 @@ def publication_data(
     )
 
 
+def publication_with_booking_fields() -> PublicationData:
+    return PublicationData(
+        institution=INSTITUTION_WITH_ROR,
+        publication_type="book",
+        primary_identifier=PublicationPrimaryIdentifier(
+            id=Identifier(value="9783110000000", type=PublicationPrimaryIdType.ISBN)
+        ),
+        secondary_identifiers=(Identifier(value="in00000000009", type="local"),),
+        cost_data=PublicationCostData(
+            invoices=(
+                PublicationInvoiceData(
+                    currency="EUR",
+                    number="DG-1",
+                    creditor="De Gruyter",
+                    invoice_date="2026-11-10",
+                    paid_date="2026-11-10",
+                    amount_invoice=Decimal("120.00"),
+                    amounts_paid=(
+                        PublicationAmountPaid(
+                            currency="EUR",
+                            amount=Decimal("112.15"),
+                            cost_type=PublicationCostType.OTHER,
+                            vat=Decimal("7.85"),
+                            payment_status=PaymentStatus.PAYMENT_COMPLETED,
+                            cost_centre="KST-1",
+                        ),
+                    ),
+                ),
+            )
+        ),
+    )
+
+
 def contract_amount() -> ContractAmountPaid:
     return ContractAmountPaid(
         currency="EUR",
@@ -99,6 +143,42 @@ def contract_invoice_group() -> ContractInvoiceGroup:
 
 
 DEFAULT_CONTRACT_COST_DATA = ContractCostData(invoice_groups=(contract_invoice_group(),))
+
+
+def contract_with_invoice_group() -> ContractData:
+    return ContractData(
+        contract_name="Journal subscription",
+        institution=INSTITUTION_WITH_ROR,
+        participation_from="2026-01-01",
+        participation_to="2026-12-31",
+        primary_identifier=Identifier(value="ESAC-EXAMPLE", type=ContractPrimaryIdType.ESAC),
+        cost_data=ContractCostData(
+            invoice_groups=(
+                ContractInvoiceGroup(
+                    group_id="FY2026",
+                    invoices_period_from="2026-01-01",
+                    invoices_period_to="2026-12-31",
+                    invoices=(
+                        ContractInvoiceData(
+                            currency="EUR",
+                            number="54321",
+                            creditor="Creditor 1",
+                            invoice_date="2026-10-13",
+                            amount_invoice=Decimal("1000.00"),
+                            amounts_paid=(
+                                ContractAmountPaid(
+                                    currency="EUR",
+                                    amount=Decimal("1000.00"),
+                                    cost_type=ContractCostType.READ,
+                                    payment_model=ContractPaymentModel.FLAT_RATE,
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        ),
+    )
 
 
 def contract_data(
