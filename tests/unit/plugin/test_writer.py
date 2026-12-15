@@ -22,6 +22,12 @@ from tests.unit.plugin.builders import (
 
 ROOT = Path(__file__).parents[3]
 XSD = ROOT / "docs" / "xsd" / "opencost_ibis.xsd"
+EXAMPLE_BOOK_TITLE = "Example book"
+EXAMPLE_PUBLISHER = "Example Press"
+SERIES_NAME = "Series A"
+ESAC_VALUE = "ESAC-EXAMPLE"
+GROUP_ID = "FY2026"
+INVALID_CURRENCY = "eur"
 
 
 def test__write_xml__publication__validates_against_profile():
@@ -43,7 +49,9 @@ def test__write_xml__bibliographic_information__validates_against_profile():
         publication_type=item.publication_type,
         primary_identifier=PublicationPrimaryIdentifier(
             bibliographic_information=BibliographicInformation(
-                title="Example book", publisher="Example Press", is_part_of="Series A"
+                title=EXAMPLE_BOOK_TITLE,
+                publisher=EXAMPLE_PUBLISHER,
+                is_part_of=SERIES_NAME,
             )
         ),
         cost_data=item.cost_data,
@@ -63,10 +71,8 @@ def test__write_xml__publication_part_of_contract__validates_against_profile():
         cost_data=PublicationCostData(
             invoices=item.cost_data.invoices,
             part_of_contract=PartOfContract(
-                primary_identifier=Identifier(
-                    value="ESAC-EXAMPLE", type=ContractPrimaryIdType.ESAC
-                ),
-                group_id="FY2026",
+                primary_identifier=Identifier(value=ESAC_VALUE, type=ContractPrimaryIdType.ESAC),
+                group_id=GROUP_ID,
             ),
         ),
     )
@@ -80,7 +86,7 @@ def test__write_xml__invalid_currency__raises():
     item = publication_with_booking_fields()
     invoice = item.cost_data.invoices[0]
     invalid_invoice = PublicationInvoiceData(
-        currency="eur",
+        currency=INVALID_CURRENCY,
         number=invoice.number,
         invoice_date=invoice.invoice_date,
         amount_invoice=Decimal("120.00"),
