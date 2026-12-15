@@ -41,6 +41,9 @@ MONOGRAPH_MODE_ID = "moi-monograph"
 ORGANIZATION_ID = "org-1"
 FISCAL_YEAR_ID = "fy-1"
 INSTANCE_ID = "instance-1"
+ENCUMBRANCE_ID = "encumbrance-1"
+ENCUMBRANCE_STATUS_UNRELEASED = "Unreleased"
+ENCUMBRANCE_STATUS_RELEASED = "Released"
 CONTRACT_ID = "OP-1"
 CONTRACT_ID_TYPE = "opencostid"
 CONTRACT_PERIOD_START = "2026-01-01"
@@ -115,6 +118,20 @@ def invoice(**overrides: object) -> JsonObject:
     }
     payload.update(overrides)
     return payload
+
+
+def encumbrance(
+    line_id: str = LINE_ID,
+    status: str | None = ENCUMBRANCE_STATUS_UNRELEASED,
+) -> JsonObject:
+    return {
+        "id": ENCUMBRANCE_ID,
+        "transactionType": "Encumbrance",
+        "encumbrance": {
+            "sourcePoLineId": line_id,
+            "status": status,
+        },
+    }
 
 
 def invoice_line(**overrides: object) -> JsonObject:
