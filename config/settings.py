@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "config.data",
     "config.interfaces.http",
+    "config.interfaces.management_commands",
 ]
 
 MIDDLEWARE = [
