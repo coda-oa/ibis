@@ -75,6 +75,11 @@
                                 <span class="grid size-5 place-items-center rounded {% if item == 'reports' %}bg-red-500 text-[10px] font-bold text-white{% else %}border border-white/30 text-[10px]{% endif %}">R</span>
                                 Reports
                             </a>
+                            <a href="{% url 'portal-settings' %}"
+                               class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium {% if item == 'settings' %}bg-red-500/15 text-white{% else %}text-white/70 hover:bg-white/8 hover:text-white{% endif %}">
+                                <span class="grid size-5 place-items-center rounded {% if item == 'settings' %}bg-red-500 text-[10px] font-bold text-white{% else %}border border-white/30 text-[10px]{% endif %}">G</span>
+                                Settings
+                            </a>
                         {% endwith %}
                     </nav>
                 </div>

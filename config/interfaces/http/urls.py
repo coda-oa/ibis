@@ -10,5 +10,6 @@ urlpatterns = [
     path("sources/", views.placeholder, {"key": "sources"}, name="sources"),
     path("import/", views.placeholder, {"key": "import"}, name="import"),
     path("reports/", views.placeholder, {"key": "reports"}, name="reports"),
+    path("settings/", views.portal_settings, name="portal-settings"),
     path("admin/", admin.site.urls),
 ]
