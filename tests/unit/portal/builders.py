@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from config.data.models import (
     AmountPaid,
     Contract,
@@ -86,10 +88,18 @@ def contract_invoice(contract: Contract, group: InvoiceGroup) -> Invoice:
     )
 
 
-def amount_paid(invoice: Invoice) -> AmountPaid:
+def amount_paid(
+    invoice: Invoice,
+    *,
+    currency: str = "EUR",
+    amount: Decimal = Decimal("10.00"),
+    vat: Decimal | None = None,
+    cost_type: str = "other",
+) -> AmountPaid:
     return AmountPaid.objects.create(
         invoice=invoice,
-        currency="EUR",
-        amount="10.00",
-        cost_type="other",
+        currency=currency,
+        amount=amount,
+        vat=vat,
+        cost_type=cost_type,
     )

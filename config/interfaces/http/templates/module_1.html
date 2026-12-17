@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+    <header class="flex flex-col justify-between gap-5 border-b border-stone-200 pb-6 sm:flex-row sm:items-center">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">Module 1</p>
+            <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">Information provision</h1>
+            <p class="mt-1 text-sm text-stone-600">Paid acquisition costs from active FOLIO sources, grouped by currency.</p>
+        </div>
+    </header>
+    {% if report.currency_totals %}
+        <section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {% for total in report.currency_totals %}
+                <article class="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">{{ total.currency }}</p>
+                    <dl class="mt-4 space-y-3">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <dt class="text-sm text-stone-600">Paid</dt>
+                            <dd class="text-2xl font-semibold tracking-tight">
+                                {{ total.paid|floatformat:2 }}
+                            </dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <dt class="text-sm text-stone-600">VAT</dt>
+                            <dd class="text-base font-medium">
+                                {{ total.vat|floatformat:2 }}
+                            </dd>
+                        </div>
+                    </dl>
+                </article>
+            {% endfor %}
+        </section>
+        <section class="mt-4 grid gap-4 sm:grid-cols-2">
+            <article class="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Publications</p>
+                <p class="mt-2 text-2xl font-semibold tracking-tight">{{ report.publication_count }}</p>
+            </article>
+            <article class="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">Contracts</p>
+                <p class="mt-2 text-2xl font-semibold tracking-tight">{{ report.contract_count }}</p>
+            </article>
+        </section>
+        <section class="mt-6 grid gap-4 lg:grid-cols-2">
+            <article class="rounded-xl border border-stone-200 bg-white shadow-sm">
+                <header class="border-b border-stone-200 px-5 py-4">
+                    <h2 class="text-base font-semibold">Publication types</h2>
+                </header>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-stone-50 text-left text-xs uppercase tracking-[0.08em] text-stone-500">
+                            <tr>
+                                <th class="px-5 py-3 font-semibold">Type</th>
+                                <th class="px-5 py-3 text-right font-semibold">Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            {% for row in report.publication_types %}
+                                <tr>
+                                    <td class="px-5 py-3">{{ row.label }}</td>
+                                    <td class="px-5 py-3 text-right tabular-nums">{{ row.paid|floatformat:2 }} {{ row.currency }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td class="px-5 py-3 text-stone-500" colspan="2">No publication costs yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            <article class="rounded-xl border border-stone-200 bg-white shadow-sm">
+                <header class="border-b border-stone-200 px-5 py-4">
+                    <h2 class="text-base font-semibold">Contract cost types</h2>
+                </header>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-stone-50 text-left text-xs uppercase tracking-[0.08em] text-stone-500">
+                            <tr>
+                                <th class="px-5 py-3 font-semibold">Cost type</th>
+                                <th class="px-5 py-3 text-right font-semibold">Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            {% for row in report.contract_cost_types %}
+                                <tr>
+                                    <td class="px-5 py-3">{{ row.label }}</td>
+                                    <td class="px-5 py-3 text-right tabular-nums">{{ row.paid|floatformat:2 }} {{ row.currency }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td class="px-5 py-3 text-stone-500" colspan="2">No contract costs yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+        <section class="mt-6 rounded-xl border border-stone-200 bg-white shadow-sm">
+            <header class="border-b border-stone-200 px-5 py-4">
+                <h2 class="text-base font-semibold">Active sources</h2>
+            </header>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-stone-50 text-left text-xs uppercase tracking-[0.08em] text-stone-500">
+                        <tr>
+                            <th class="px-5 py-3 font-semibold">Source</th>
+                            <th class="px-5 py-3 font-semibold">Tenant</th>
+                            <th class="px-5 py-3 font-semibold">Last sync</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        {% for run in report.active_sources %}
+                            <tr>
+                                <td class="px-5 py-3">{{ run.name }}</td>
+                                <td class="px-5 py-3">{{ run.tenant }}</td>
+                                <td class="px-5 py-3 tabular-nums">{{ run.uploaded_at|date:"Y-m-d H:i" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td class="px-5 py-3 text-stone-500" colspan="3">No active sources yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% else %}
+        <section class="mt-6 rounded-xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-base font-semibold">No Module 1 data yet</h2>
+            <p class="mt-1 text-sm text-stone-600">
+                No active import is available. Configure the portal settings and synchronize a FOLIO source.
+            </p>
+        </section>
+    {% endif %}
+{% endblock content %}

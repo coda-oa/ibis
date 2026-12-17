@@ -1,3 +1,4 @@
+from config.readers.module_1 import module_1_report
 from django.shortcuts import render
 
 PAGES = {
@@ -11,8 +12,28 @@ PAGES = {
 
 
 def dashboard(request):
-    return render(request, "dashboard.html", {"nav_active": "overview", "page_title": "Overview"})
+    return render(
+        request,
+        "dashboard.html",
+        {"nav_active": "overview", "page_title": "Overview"},
+    )
+
+
+def module_1(request):
+    return render(
+        request,
+        "module_1.html",
+        {
+            "report": module_1_report(),
+            "nav_active": "module-1",
+            "page_title": "Information provision",
+        },
+    )
 
 
 def placeholder(request, key):
-    return render(request, "placeholder.html", {"nav_active": key, "page_title": PAGES[key]})
+    return render(
+        request,
+        "placeholder.html",
+        {"nav_active": key, "page_title": PAGES[key]},
+    )
