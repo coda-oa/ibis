@@ -5,18 +5,30 @@ from config.data.models import (
     Institution,
     Invoice,
     InvoiceGroup,
+    PortalSettings,
     Publication,
     Source,
 )
 
 
-def source() -> Source:
-    return Source.objects.create(name="folio-diku")
+def source(name: str = "folio-diku") -> Source:
+    return Source.objects.create(name=name)
 
 
-def import_record(source: Source | None = None, content_hash: str = "a") -> Import:
+def portal_settings(
+    home_institution_name: str = "Example Library",
+    home_currency: str = "EUR",
+) -> PortalSettings:
+    return PortalSettings.objects.create(
+        pk=1,
+        home_institution_name=home_institution_name,
+        home_currency=home_currency,
+    )
+
+
+def import_record(source_record: Source | None = None, content_hash: str = "a") -> Import:
     return Import.objects.create(
-        source=source or Source.objects.create(name="folio-diku"),
+        source=source_record or source(),
         raw_xml="<data/>",
         content_hash=content_hash,
     )
