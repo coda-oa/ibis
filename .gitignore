@@ -19,3 +19,4 @@ config/interfaces/http/static/css/tailwind.css
 
 *:Zone.Identifier
 staticfiles/
+.folio-test/
