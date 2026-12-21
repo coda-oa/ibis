@@ -7,6 +7,38 @@
             <p class="mt-1 text-sm text-stone-600">Paid acquisition costs from active FOLIO sources, grouped by currency.</p>
         </div>
     </header>
+    {% if messages %}
+        <ul class="mt-5 space-y-2">
+            {% for message in messages %}
+                <li class="rounded-lg border px-4 py-3 text-sm {% if message.tags == 'success' %}border-emerald-200 bg-emerald-50 text-emerald-800{% elif message.tags == 'error' %}border-red-200 bg-red-50 text-red-700{% else %}border-amber-200 bg-amber-50 text-amber-800{% endif %}">
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <section class="mt-6 rounded-xl border border-stone-200 bg-white shadow-sm">
+        <header class="border-b border-stone-200 px-5 py-4">
+            <h2 class="text-base font-semibold">Sync FOLIO sources</h2>
+        </header>
+        <div class="p-5">
+            {% if sources %}
+                <div class="flex flex-wrap gap-3">
+                    {% for source in sources %}
+                        <form method="post" action="{% url 'module-1-sync' %}" class="inline-flex">
+                            {% csrf_token %}
+                            <input type="hidden" name="source_id" value="{{ source.pk }}">
+                            <button type="submit"
+                                    class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500/40">
+                                Sync {{ source.name }}
+                            </button>
+                        </form>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-sm text-stone-600">No FOLIO source configured. Run manage.py sync_module1 first.</p>
+            {% endif %}
+        </div>
+    </section>
     {% if report.currency_totals %}
         <section class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {% for total in report.currency_totals %}

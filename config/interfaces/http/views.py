@@ -1,8 +1,13 @@
+from config.actions.folio_adapter import build_module1_xml
+from config.actions.folio_settings import SyncSettings
+from config.actions.folio_sync import SyncInProgress, sync_module1
 from config.actions.portal_settings import get_portal_settings, save_portal_settings
+from config.data import models
 from config.readers.module_1 import module_1_report
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import PortalSettingsForm
 
@@ -30,10 +35,37 @@ def module_1(request):
         "module_1.html",
         {
             "report": module_1_report(),
+            "sources": tuple(models.Source.objects.order_by("name")),
             "nav_active": "module-1",
             "page_title": "Information provision",
         },
     )
+
+
+@require_POST
+def module_1_sync(request: HttpRequest) -> HttpResponse:
+    source = get_object_or_404(models.Source, pk=request.POST.get("source_id"))
+    try:
+        settings = SyncSettings.from_env(source_name=source.name)
+        summary = sync_module1(settings, builder=build_module1_xml)
+    except SyncInProgress:
+        messages.error(
+            request,
+            f"Sync already in progress for {source.name}.",
+        )
+        return redirect("module-1")
+    except Exception as error:
+        messages.error(
+            request,
+            f"Sync failed for {source.name}: {error}",
+        )
+        return redirect("module-1")
+
+    counts = " ".join(f"{name}={summary.counts[name]}" for name in sorted(summary.counts))
+    messages.success(request, f"Synchronized {source.name}: {counts}")
+    for warning in summary.warnings:
+        messages.warning(request, warning)
+    return redirect("module-1")
 
 
 def portal_settings(request: HttpRequest) -> HttpResponse:
