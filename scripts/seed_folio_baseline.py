@@ -106,6 +106,7 @@ def _ensure_fund(api: FolioApi, ledger: JsonObject) -> JsonObject:
         "code": FUND_CODE,
         "ledgerId": ledger["id"],
         "fundStatus": "Active",
+        "externalAccountNo": "IBIS-ACCOUNT",
     }
     if fund_type is not None:
         fund_payload["fundTypeId"] = fund_type["id"]
