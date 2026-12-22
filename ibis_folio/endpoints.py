@@ -14,7 +14,12 @@ COLLECTIONS = (
     Collection("composite_orders", "/orders/composite-orders", "purchaseOrders"),
     Collection("organizations", "/organizations/organizations", "organizations"),
     Collection("invoices", "/invoice/invoices", "invoices"),
-    Collection("invoice_lines", "/invoice/invoice-lines", "invoiceLines"),
+    Collection(
+        "invoice_lines",
+        "/invoice/invoice-lines",
+        "invoiceLines",
+        "cql.allRecords=1",
+    ),
     Collection(
         "encumbrances",
         "/finance/transactions",
