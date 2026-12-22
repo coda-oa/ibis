@@ -1,6 +1,7 @@
 # FOLIO Integration Test Stack (Plan A)
 
-**Status:** Ready for implementation  
+**Status:** Done — A1–A5 implemented; fresh R1-2026 backend stack verified by Plan C C6 (integration suite green, teardown clean).
+**Test-stack overrides:** `eureka-cli` v2.0.3 defaults are aligned in `versions.env`: PostgreSQL `16.11`, Kafka `4.1.1`, OpenSearch `3.5.0`; the scripts disable the generated UI, set `gateway-hostname: localhost`, remove deprecated MinIO services, map PostgreSQL to host port `5433`, and override the incomplete sidecar `4.0.0` image with `4.0.2`.
 **Goal:** Provide a reproducible, disposable FOLIO/Eureka stack for IBIS
 integration tests, including tenant bootstrap, baseline reference data, and a
 generic API client.
@@ -77,13 +78,18 @@ Create `versions.env` with explicit, reviewed values:
 FOLIO_EUREKA_SETUP_REV=<pinned-git-revision>
 FOLIO_EUREKA_CLI_VERSION=<pinned-version>
 FOLIO_MODULE_RELEASE=<pinned-FOLIO-release>
-FOLIO_POSTGRES_VERSION=17-alpine
+FOLIO_POSTGRES_VERSION=16.11
 FOLIO_KEYCLOAK_VERSION=<pinned-version>
 FOLIO_KONG_VERSION=<pinned-version>
 ```
 
 The exact values must come from the stack that passed the local smoke test.
-Do not use floating `latest` tags for the integration stack.
+Do not use floating `latest` tags or SNAPSHOT module versions for the
+integration stack. Pin the stable FOLIO release (R1-2026 / `R1-2026-GA`) and
+override `config.combined.yaml`'s `lsp.url` away from the floating `snapshot`
+branch. Because the CLI still resolves module versions through the registry and
+application descriptors, capture the resolved module list on the first stable
+smoke run and make the bootstrap fail on drift.
 
 **Step 2: Document the stack contract**
 
@@ -96,8 +102,10 @@ Do not use floating `latest` tags for the integration stack.
 - how to reset all data;
 - the resource requirements and the CI runner requirement.
 
-**Acceptance:** a reviewer can reproduce the same stack from a clean checkout
-using only these files and the documented environment variables.
+**Acceptance:** a reviewer can reproduce the same stable release stack from a
+clean checkout using only these files and the documented environment variables;
+the stable stack smoke test has passed and its resolved module versions are
+recorded.
 
 ### Task A2: Add lifecycle scripts
 
@@ -130,8 +138,10 @@ Do not hardcode Linda's Windows paths.
 Running `up` twice must not create a second stack or duplicate baseline data.
 Running `reset` twice must leave a clean, usable stack.
 
-**Acceptance:** from a clean machine, `up` reaches a login-capable stack;
-`down --volumes` removes it; `reset` leaves no residual test data.
+**Acceptance:** from a clean machine on a dedicated Docker daemon, `up` reaches
+a login-capable stack; `down --volumes` removes it; `reset` leaves no residual
+test data. The first `up` run records the resolved module versions for the
+stable R1-2026 baseline.
 
 ### Task A3: Add the FOLIO integration API client and stack smoke test
 

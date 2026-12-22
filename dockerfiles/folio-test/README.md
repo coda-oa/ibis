@@ -19,11 +19,13 @@ The baseline is the stable FOLIO **R1-2026 (Trillium)** release:
 - platform applications from that descriptor:
   - `app-platform-complete` `3.3.6`
   - `app-platform-minimal` `2.1.8`
-- PostgreSQL: `postgres:17-alpine` (FOLIO requires PostgreSQL >= 16)
+- PostgreSQL: `postgres:16.11` (eureka-cli v2.0.3 generated value; FOLIO requires PostgreSQL >= 16)
+- Kafka: `4.1.1`
+- OpenSearch: `3.5.0`
 - Eureka components:
   - `folio-kong` `3.9.4`
   - `folio-keycloak` `26.5.4`
-  - `folio-module-sidecar` `4.0.0`
+  - `folio-module-sidecar` `4.0.2` test-stack override (descriptor pins `4.0.0`)
   - `mgr-applications` `4.0.1`
   - `mgr-tenants` `4.0.0`
   - `mgr-tenant-entitlements` `4.0.0`
@@ -43,6 +45,12 @@ The `combined` profile resolves individual module versions through the FOLIO
 registry and application descriptors. The application versions above are pinned
 by the platform descriptor. A developer stack's SNAPSHOT `modules.json` must not
 be used as the baseline for this stack.
+
+The lifecycle scripts also disable the generated UI (`deploy-ui: false`), set
+`application.gateway-hostname: localhost`, remove the deprecated MinIO services
+(upstream images are unavailable), map PostgreSQL to host port `5433`, and
+override the incomplete `folio-module-sidecar:4.0.0` image with `4.0.2`
+(`FOLIO_TEST_SIDECAR_VERSION`).
 
 ## Obtaining `eureka-cli`
 
@@ -112,7 +120,7 @@ Running reset must leave no seeded records from a previous run.
 
 - Docker Desktop/Engine with at least 12 GB available for the FOLIO/Eureka
   stack; the local developer setup used a 24 GB WSL VM to avoid OOM under load.
-  The stable release additionally declares Kafka >= 4.2.0 and OpenSearch >= 3.5.0.
+- The pinned `eureka-cli` v2.0.3 test stack uses Kafka `4.1.1` and OpenSearch `3.5.0`.
 - GitHub-hosted standard runners are not sufficient for this stack. Integration
   CI requires a larger hosted runner or a self-hosted runner with Docker and
   enough memory.

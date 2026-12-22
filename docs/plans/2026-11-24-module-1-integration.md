@@ -1,6 +1,6 @@
 # Module 1 Integration (Plan C)
 
-**Status:** Revised 2026-12-10  
+**Status:** Done — C1–C3, C5, C6 green against a fresh R1-2026 stack; C4 deferred/blocked on the integration CI runner and trust decision.
 **Goal:** Connect the Module 1 application from Plan B to the disposable FOLIO
 test stack from Plan A, prove the end-to-end sync for openCost
 `publication`/`contract` with real API-seeded data, wire the integration CI
@@ -87,7 +87,13 @@ import yaml
 from config.actions.folio_adapter import build_module1_xml
 from config.actions.folio_settings import SyncSettings
 from config.actions.folio_sync import sync_module1
-from config.data.models import AmountPaid, Invoice, Publication, Source
+from config.data.models import (
+    AmountPaid,
+    Invoice,
+    PortalSettings,
+    Publication,
+    Source,
+)
 from tests.integration.folio_api import FolioApi, unique
 
 pytestmark = pytest.mark.integration
@@ -205,6 +211,10 @@ def test__sync__seeded_publication__imports_net_amount(tmp_path: Path):
             mapping_path=mapping_path,
             source_name=unique("publication"),
         )
+        PortalSettings.objects.create(
+            home_institution_name=os.environ["IBIS_TEST_INSTITUTION"],
+            home_currency="EUR",
+        )
         summary = sync_module1(settings, builder=build_module1_xml)
 
         assert summary.status == "imported"
@@ -212,9 +222,7 @@ def test__sync__seeded_publication__imports_net_amount(tmp_path: Path):
         assert summary.counts["contracts"] == 0
         assert summary.counts["amounts_paid"] == 1
 
-        source = Source.objects.get(
-            kind=Source.Kind.FOLIO, name=settings.source_name
-        )
+        source = Source.objects.get(name=settings.source_name)
         publication = Publication.objects.get(import_record__source=source)
         assert publication.publication_type == "book"
         primary = publication.identifiers.get(role="primary")
@@ -256,10 +264,6 @@ def _settings(mapping_path: Path, source_name: str) -> SyncSettings:
         folio_tenant=os.environ["FOLIO_TEST_TENANT"],
         folio_username=os.environ["FOLIO_TEST_USERNAME"],
         folio_password=os.environ["FOLIO_TEST_PASSWORD"],
-        institution_name=os.environ["IBIS_TEST_INSTITUTION"],
-        institution_name_type="full",
-        institution_id_value="",
-        institution_id_type="",
         source_name=source_name,
         mapping_path=mapping_path,
         schema_path=Path("docs/xsd/opencost_ibis.xsd"),
@@ -415,7 +419,15 @@ rows.
 
 ---
 
-## Task C4: Add the integration CI job
+## Task C4: Add the integration CI job (deferred/blocked)
+
+**Status:** Deferred. The IBIS repository is public; attaching a self-hosted
+runner to a public repository requires a deliberate trust model and is not
+appropriate as an unreviewed default. No dedicated high-memory runner or
+larger GitHub-hosted runner budget is available yet. C1–C3 and C5 can be
+implemented and run locally against `FOLIO_TEST_BASE_URL`; C4 is the only task
+blocked on runner infrastructure. Do not commit an enabled self-hosted CI job
+until the runner type and trust model are decided.
 
 **Files:**
 - Modify: `.github/workflows/ci.yml`
@@ -495,9 +507,11 @@ instance.
 If no runner with sufficient memory is available, mark the job as manual and
 run the same script locally; do not silently downgrade to a dev instance.
 
-**Acceptance:** a clean integration run starts the stack, seeds baseline data,
-runs the publication/contract/VAT/skip tests, and removes the stack even when a
-test fails.
+**Acceptance:** deferred until a suitable runner is available. When enabled, a
+clean integration run starts the stack, seeds baseline data, runs the
+publication/contract/VAT/skip tests, and removes the stack even when a test
+fails. The workflow must not be enabled on a public repository with an
+untrusted self-hosted runner.
 
 ---
 
@@ -511,17 +525,43 @@ test fails.
 
 **Step 1: Document the application**
 
-Add:
+Add a user/operator guide for Module 1 covering the actual portal workflow:
 
-- environment variables for FOLIO and institution;
-- `IBIS_MAPPING_FILE` and the mapping structure;
-- first sync with `manage.py sync_module1`;
-- the publication/contract split and strict contract tags;
-- `publication_type` mapping to COAR;
-- VAT adjustment ID mapping;
+- **Portal Settings** (`/settings/`):
+  - home institution (name, name type, optional identifier value/type),
+    used as the paying institution in openCost XML;
+  - home currency (display/default currency for Module 1);
+  - the settings are a singleton; changes affect subsequent syncs.
+- **FOLIO environment variables** (kept in `.envs/...`, never in the UI):
+  - `FOLIO_BASE_URL`, `FOLIO_TENANT`, `FOLIO_USERNAME`, `FOLIO_PASSWORD`;
+  - optional `IBIS_SOURCE_NAME`, `IBIS_MAPPING_FILE`, `IBIS_SCHEMA_FILE`;
+  - note that `IBIS_INSTITUTION_NAME` is no longer used; the institution comes
+    from Portal Settings.
+- **First source and sync button**:
+  - the Dashboard has no sync button until a `Source` exists;
+  - the first run must be started with
+    `uv run python manage.py sync_module1 --source folio-diku`
+    (or another source name);
+  - this creates/updates the `Source` and imports the first snapshot;
+  - afterwards `/module-1/` shows a sync button for each `Source`;
+  - pressing it POSTs to `/module-1/sync/`, runs the same sync, and redirects
+    back with success/error/warning messages.
+- **Mapping file** (`config/ibis-mapping.yaml` or `IBIS_MAPPING_FILE`):
+  - `publication_type` levels (`statistical_code`,
+    `mode_of_issuance`, `instance_type`, `material_type`) and their priority;
+  - an explicit `ibis:publication-type=<value>` tag overrides configuration;
+  - targets are COAR publication types (e.g. `book`, `journal`);
+  - `vat.adjustment_ids` lists FOLIO adjustment IDs that represent VAT;
+  - unknown adjustments make the affected invoice skipped with a warning.
+- **Missing publication type / skipped contracts**:
+  - explain the warning messages and when to add a mapping or contract tags.
+- the publication/contract split and strict contract tags
+  (`ibis:contract-id`, `ibis:contract-id-type`, `ibis:contract-period-end`,
+  optional start);
 - net/VAT semantics and the gross `amount_invoice`;
 - that reservations/encumbrances are not exported;
-- troubleshooting skipped records via warnings.
+- link to `docs/testing/folio-stack.md` for the disposable FOLIO test stack
+  instead of duplicating the test-stack lifecycle here.
 
 **Step 2: Document integration**
 

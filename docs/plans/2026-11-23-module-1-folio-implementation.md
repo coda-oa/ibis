@@ -8,6 +8,8 @@
 > `publication`/`contract`, profile `docs/xsd/opencost_ibis.xsd`. The old
 > `resource` plan is obsolete.
 
+**Status:** Done — Tasks 1–22 implemented and verified; Plan C C6 accepted against the fresh R1-2026 FOLIO stack.
+
 **Goal:** Build the Module 1 pipeline that reads acquisition data from FOLIO,
 maps it to openCost `publication` and `contract`, validates the XML against the
 IBIS profile, and stores a source-scoped projection in the IBIS portal with a
@@ -44,16 +46,14 @@ and final documentation are Plan C
 | Task 5: relogin and pagination | Done |
 | Task 6: publication-type and VAT mapping | **Done**; replaces the old resource mapping |
 | Task 7: endpoint catalog and fixtures | **Done**; capture tooling removed, fixtures curated |
-| Task 8: XML writer | Pending; rewrite for publication/contract |
-| Task 9: snapshot collection | Pending |
-| Task 10: inclusion and identity mapping | Pending; publication first |
-| Task 11: entity routing and classification | Pending; replaces medium/resource-type/scope |
-| Task 12: contract identity and participation | Pending |
-| Task 13: invoices, invoice groups, VAT | Pending |
-| Task 14: unsupported records and warnings | Pending; replaces reservations |
-| Task 15: plugin pipeline | Pending |
-| Task 15a: `export` CLI | Pending |
-| Tasks 16–22: portal, sync, dashboard | Pending; new domain model |
+| Task 8: XML writer | **Done**; publication/contract with XSD validation |
+| Task 9: snapshot collection | **Done** |
+| Task 10: map paid lines to publications/contracts | **Done**; merged old Tasks 10–13 |
+| Task 14: unsupported records and warnings | **Done**; warnings tested |
+| Task 15: plugin pipeline | **Done** |
+| Task 15a: `export` CLI | **Done** |
+| Tasks 16–22: portal, sync, dashboard | **Done** |
+| Task 21a: Portal Settings page | **Done** |
 
 Tasks 1–5 are already implemented and green. Do not repeat them. Task 6 is
 rewritten below because its old `resource_type`/`scope` mapping no longer has a
@@ -613,39 +613,79 @@ Expected: `ModuleNotFoundError`.
 
 ---
 
-## Task 10: Map inclusion and identities
+## Task 10: Map paid FOLIO lines to publications and contracts
+
+> **Revised 2026-12-15:** Old Tasks 10–13 are merged into one mapper slice.
+> `PublicationData` and `ContractData` require inclusion, identity, routing,
+> classification, contract tags, and cost data together; intermediate invalid
+> objects would be discarded immediately.
 
 **Files:**
 - Create: `ibis_folio/mapper/__init__.py`
 - Create: `ibis_folio/mapper/helpers.py`
+- Create: `ibis_folio/mapper/index.py`
+- Create: `ibis_folio/mapper/classification.py`
+- Create: `ibis_folio/mapper/periods.py`
 - Create: `ibis_folio/mapper/core.py`
 - Create: `tests/unit/plugin/test_mapper_identity.py`
+- Create: `tests/unit/plugin/test_mapper_classification.py`
+- Create: `tests/unit/plugin/test_mapper_contracts.py`
+- Create: `tests/unit/plugin/test_mapper_invoices.py`
 
 **Step 1: Write the failing tests**
 
-Build a snapshot with one paid invoice line and test:
-
-- `test__map__paid_line__produces_publication`
-- `test__map__approved_line_without_paid_invoice__is_skipped`
-- `test__map__unapproved_line_with_only_reservation__warns_and_skips`
-- `test__map__product_ids__resolve_identifier_types`
-- `test__map__no_primary_id__uses_bibliographic_information`
-- `test__map__title_fallback__uses_instance_title`
-
-Key assertions:
+All tests call the public seam:
 
 ```python
-records, warnings = map_records(snapshot(), mapping, INSTITUTION)
-publication = records[0]
-
-assert publication.publication_type == "book"
-assert publication.primary_identifier.id.type == "isbn"
-assert publication.institution == INSTITUTION
+records, warnings = map_records(snapshot, mapping, INSTITUTION)
 ```
+
+Test groups:
+
+- Inclusion:
+  - paid invoice line → record
+  - approved line without paid invoice → skipped
+  - unapproved line with only unreleased encumbrance → warning, skipped
+  - encumbrances never become records
+- Identity:
+  - product ID UUID resolves through `identifier_types`
+  - DOI preferred over ISBN
+  - ISBN used as primary when no DOI
+  - bibliographic information used when no primary ID
+  - title falls back to instance title, then `Untitled (<poLineNumber>)`
+  - secondary identifiers deduplicated
+- Routing and classification:
+  - one-time line → publication
+  - ongoing line → contract
+  - package line → contract
+  - publication type from explicit tag, then statistical code, mode of
+    issuance, instance type, material type
+  - missing publication type → warning, skipped
+  - conflicting explicit publication-type tags → warning, skipped
+  - publication cost type defaults to `other`
+  - contract cost type defaults to `read`
+  - valid cost-type tags override the defaults
+- Contracts:
+  - required tags produce a contract with participation and primary ID
+  - missing ID/type/end date → warning, skipped
+  - invalid ID type → warning, skipped
+  - start falls back to fiscal-year start, then order approval date
+  - contract name uses title fallback
+- Invoices and VAT:
+  - publication invoice uses line `subTotal` as net
+  - configured VAT adjustment is emitted separately
+  - unmapped adjustment → invoice/record warning, skipped
+  - contract invoices grouped by fiscal year
+  - invoice group uses fiscal-year period
+  - missing fiscal year falls back to invoice number/date
+  - `amount_invoice` uses gross total
+  - paid invoice sets `payment_status=payment completed` and processing date
 
 **Step 2: Verify RED**
 
-Expected: `ModuleNotFoundError`.
+`uv run pytest tests/unit/plugin/test_mapper_*.py -v`
+
+Expected: `ModuleNotFoundError: ibis_folio.mapper`.
 
 **Step 3: Implement**
 
@@ -656,225 +696,70 @@ def map_records(
     snapshot: FolioSnapshot,
     mapping: MappingConfig,
     institution: Institution,
-    sync_date: str | None = None,
 ) -> tuple[list[PublicationData | ContractData], list[str]]:
 ```
 
-Inclusion:
+**Inclusion**
 
-- Build `paid_lines` by joining paid invoices to invoice lines on
-  `invoiceId`; only `status == "Paid"` counts.
-- A line is exported only if it has at least one paid invoice line.
-- Approved lines without a paid invoice are not cost records; skip silently.
-- Unapproved lines with only an unreleased encumbrance are not representable;
-  warn and skip.
-- Encumbrances never become XML records.
+- Index invoice lines by `poLineId`.
+- Only invoice lines whose invoice `status == "Paid"` are cost-bearing.
+- A line is exported only with at least one paid invoice line.
+- Approved lines without a paid invoice are skipped silently.
+- Unreleased encumbrances warn and are never mapped.
 
-Identity:
+**Identity**
 
-- Resolve `poLine.details.productIds[*].productIdType` through
-  `snapshot.identifier_types` (UUID to name), then through the identifier map
-  (`isbn`, `issn`, `doi`, `local`, …).
-- Primary identifier preference:
-  1. DOI product ID;
-  2. ISBN product ID;
-  3. other primary-compatible product ID;
-  4. `BibliographicInformation` from title and publisher (vendor organization).
-- Secondary identifiers: remaining product IDs, instance identifiers, and
-  instance HRID as `local`.
-- Deduplicate `(value, type)` pairs.
-- Publication title comes from `titleOrPackage`, then instance title, then
-  `Untitled (<poLineNumber>)`.
-- Publisher for bibliographic information comes from the vendor organization
-  name; omit if unavailable only when another primary identifier exists.
+- Resolve `productIdType` UUIDs through `snapshot.identifier_types`.
+- Map resolved names to supported publication ID types.
+- Primary preference: DOI, ISBN, other primary-compatible type,
+  then `BibliographicInformation`.
+- Bibliographic fallback uses the title and vendor organization name.
+- Secondary identifiers: remaining supported product IDs, instance
+  identifiers, and instance HRID as `local`; deduplicate `(value, type)`.
+- Unsupported identifier types are not emitted as profile identifiers.
 
-`mapper/__init__.py` re-exports `map_records`.
+**Routing and classification**
 
-**Step 4: Verify GREEN**
+- Contract if `order.orderType == "Ongoing"` or `line.isPackage` is true;
+  otherwise publication.
+- Explicit `ibis:publication-type` tag wins. Then resolve
+  `statistical_code`, `mode_of_issuance`, `instance_type`, `material_type`
+  through the snapshot and `MappingConfig`.
+- More than one explicit publication-type value: warning and skip.
+- No publication type: warning and skip.
+- Publication cost type defaults to `PublicationCostType.OTHER`.
+- Contract cost type defaults to `ContractCostType.READ`.
+- Valid tags override the defaults; invalid tags warn and use the default.
 
-`uv run pytest tests/unit/plugin/test_mapper_identity.py -v`
+**Contracts**
 
----
+- Look up tags on the PO line, then the purchase order:
+  `ibis:contract-id`, `ibis:contract-id-type`,
+  `ibis:contract-period-start`, `ibis:contract-period-end`.
+- ID, ID type, and end date are required.
+- ID type must be `ESAC` or `opencostid`.
+- Start: tag, fiscal-year start, order approval date; otherwise warn/skip.
+- End before start: warn/skip.
+- Contract name uses the shared title fallback.
+- Do not invent local contract primary IDs.
 
-## Task 11: Route entities and classify publication/contract cost types
+**Invoices and VAT**
 
-**Files:**
-- Create: `ibis_folio/mapper/classification.py`
-- Create: `tests/unit/plugin/test_mapper_classification.py`
-
-**Step 1: Write the failing tests**
-
-- `test__map__one_time_line__routes_to_publication`
-- `test__map__ongoing_line__routes_to_contract`
-- `test__map__package_line__routes_to_contract`
-- `test__map__publication_type_from_material_type`
-- `test__map__publication_type_from_instance_type`
-- `test__map__publication_type_tag__overrides_configuration`
-- `test__map__missing_publication_type__warns_and_skips`
-- `test__map__conflicting_publication_types__warns_and_skips`
-- `test__map__publication_cost_type__is_other`
-- `test__map__contract_cost_type__defaults_to_read`
-- `test__map__contract_cost_type_tag__overrides_default`
-
-**Step 2: Verify RED**
-
-Expected: `ImportError` for the classification helpers or missing behaviour.
-
-**Step 3: Implement**
-
-Routing:
-
-- `contract` if `order.orderType == "Ongoing"` or `line.isPackage` is true.
-- Otherwise `publication`.
-- If contract routing fails its tag requirements (Task 12), warn and skip; do
-  not fall back to publication.
-
-`publication_type`:
-
-- Priority: explicit `ibis:publication-type` tag, then
-  `statistical_code`, `mode_of_issuance`, `instance_type`, `material_type`.
-- Resolve FOLIO IDs to names through the snapshot collections, then call
-  `mapping.lookup_publication_type(level, name)`.
-- Use the first level that yields exactly one target.
-- Multiple targets at the same level: warn and skip.
-- No target at any level: warn and skip.
-
-Cost types:
-
-- Publication: `PublicationCostType.OTHER`, unless tag
-  `ibis:publication-cost-type` is a valid publication cost type.
-- Contract: `ContractCostType.READ`, unless tag
-  `ibis:contract-cost-type` is a valid contract cost type. Supported values
-  are `publish`, `read`, `publish and read`, `service fee`, `vat`.
-- Invalid tag: warn and use the default.
+- Build publication invoices from paid invoice lines.
+- Use `subTotal` as net when present; otherwise `total - vat`.
+- Mapped VAT adjustment IDs come from `MappingConfig.is_vat_adjustment`.
+- Line adjustments apply to their line. Invoice-level VAT with
+  `prorate=true` is allocated by `subTotal` share.
+- Non-prorated invoice-level VAT with multiple lines, or any unmapped
+  adjustment, warns and skips the invoice/record.
+- `amount_invoice` uses invoice `total` when present, otherwise net + VAT.
+- Normalize ISO timestamps to date strings for processing dates.
+- Contract invoices group by fiscal-year ID; group ID is fiscal-year code,
+  then invoice number. Group period is fiscal-year period, then invoice date.
 
 **Step 4: Verify GREEN**
 
-`uv run pytest tests/unit/plugin/test_mapper_classification.py -v`
-
----
-
-## Task 12: Map contract identity and participation
-
-**Files:**
-- Modify: `ibis_folio/mapper/classification.py`
-- Modify: `ibis_folio/mapper/core.py`
-- Create: `tests/unit/plugin/test_mapper_contracts.py`
-
-**Step 1: Write the failing tests**
-
-- `test__map__contract_with_required_tags__is_exported`
-- `test__map__contract_without_id__warns_and_skips`
-- `test__map__contract_without_end_date__warns_and_skips`
-- `test__map__contract_with_invalid_id_type__warns_and_skips`
-- `test__map__contract_start__falls_back_to_fiscal_year_start`
-- `test__map__contract_start__falls_back_to_approval_date`
-- `test__map__contract_name__uses_line_title`
-
-**Step 2: Verify RED**
-
-Expected: contract records are missing or lack participation/identity.
-
-**Step 3: Implement**
-
-Tag lookup checks the order line first, then the purchase order:
-
-- `ibis:contract-id`
-- `ibis:contract-id-type` (`ESAC` or `opencostid`)
-- `ibis:contract-period-start`
-- `ibis:contract-period-end`
-
-Rules:
-
-- ID and ID type are required; end date is required.
-- ID type is case-sensitive only for `ESAC`; accept exact enum values.
-- Start date: tag, then fiscal-year `periodStart`, then order `approvalDate`;
-  if none, skip with a warning.
-- End date must be a valid ISO date string; if it is before start, skip.
-- Contract name: `titleOrPackage`, then instance title, then
-  `Untitled (<poLineNumber>)`.
-- `ContractData` uses the shared `Institution`.
-- `ContractCostData` is filled in Task 13.
-- Do not invent `local` contract IDs.
-
-**Step 4: Verify GREEN**
-
-`uv run pytest tests/unit/plugin/test_mapper_contracts.py -v`
-
----
-
-## Task 13: Map invoices, invoice groups, and VAT
-
-**Files:**
-- Create: `ibis_folio/mapper/periods.py`
-- Create: `tests/unit/plugin/test_mapper_invoices.py`
-
-**Step 1: Write the failing tests**
-
-Use a paid invoice with two invoice lines and test:
-
-- `test__map__publication_invoice__uses_net_subtotal`
-- `test__map__publication_invoice__uses_configured_vat_adjustment`
-- `test__map__invoice_with_unmapped_adjustment__warns_and_skips`
-- `test__map__contract_invoice__is_grouped_by_fiscal_year`
-- `test__map__contract_invoice_group__uses_fiscal_period`
-- `test__map__invoice_without_fiscal_year__uses_invoice_date`
-- `test__map__amount_invoice__uses_gross_total`
-- `test__map__paid_invoice__sets_payment_status_and_processing_date`
-
-**Step 2: Verify RED**
-
-Expected: cost data is empty or missing.
-
-**Step 3: Implement**
-
-Join paid invoice lines to their invoice and organization.
-
-Net/VAT:
-
-- A mapped VAT adjustment is one whose `adjustmentId` is in
-  `mapping.vat_adjustment_ids`.
-- Line-level adjustment: apply to its invoice line.
-- Invoice-level adjustment with `prorate=true`: allocate by each line’s
-  `subTotal` share.
-- Invoice-level adjustment with `prorate=false` and more than one line: reject
-  the invoice with a warning.
-- Any non-VAT adjustment: reject the invoice with a warning.
-- Compute:
-  - `vat = sum(mapped VAT adjustments for the line)`;
-  - `net = line.subTotal` when present, otherwise `line.total - vat`;
-  - `amount_invoice = invoice.total` when present, otherwise
-    `sum(net) + sum(vat)`.
-- Never use gross `total` as net when a VAT adjustment is present.
-- If all amounts are zero, still emit the invoice; the schema allows zero.
-
-Publication:
-
-- `PublicationCostData(invoices=...)`; no invoice group.
-- Invoice fields:
-  - `number` = `folioInvoiceNo`;
-  - `creditor` = vendor organization name;
-  - `currency` = line currency or invoice currency;
-  - `invoice_date` = invoice date when available;
-  - `paid_date` = payment date when available;
-  - `amount_invoice` = gross total;
-  - `amounts_paid` = one amount per invoice line with the entity’s share.
-
-Contract:
-
-- Group invoices by fiscal year ID; group ID is fiscal-year code when
-  available, otherwise invoice number, otherwise invoice ID.
-- Group period: fiscal-year start/end when available; otherwise invoice date.
-- Emit one `ContractInvoiceData` per invoice and one
-  `ContractAmountPaid` per invoice line.
-- `processing_date` = payment date (date part) when available.
-- `payment_status` = `payment completed` for Paid invoices.
-
-**Step 4: Verify GREEN**
-
-`uv run pytest tests/unit/plugin/test_mapper_invoices.py -v`
-
----
+`uv run pytest tests/unit/plugin/test_mapper_*.py tests/unit/plugin -v`
 
 ## Task 14: Report unsupported records
 
@@ -924,32 +809,9 @@ Expected: warnings are missing or records are emitted incorrectly.
 
 **Step 1: Write the failing test**
 
-```python
-from pathlib import Path
-
-import xmlschema
-
-from ibis_folio import pipeline
-from ibis_folio.config import FolioConfig
-from ibis_folio.snapshot import FolioSnapshot
-
-ROOT = Path(__file__).parents[3]
-XSD = ROOT / "docs" / "xsd" / "opencost_ibis.xsd"
-
-
-def test__build_module1_xml__collects_maps_and_validates(monkeypatch):
-    snapshot = FolioSnapshot(warnings=("pagination warning",))
-    monkeypatch.setattr(pipeline, "collect", lambda client: snapshot)
-
-    raw, warnings = pipeline.build_module1_xml(
-        FolioConfig(base_url="http://folio.test", tenant="diku", username="u", password="p"),
-        client=object(),
-        sync_date="2026-12-10",
-    )
-
-    assert warnings == ["pagination warning"]
-    assert xmlschema.XMLSchema(str(XSD)).is_valid(raw.decode())
-```
+The test uses a mapped snapshot from `folio_builders`, a temporary mapping
+file, a fake client, and the real XSD. It asserts that snapshot warnings are
+returned and that the generated XML validates.
 
 **Step 2: Verify RED**
 
@@ -961,11 +823,10 @@ Expected: `ModuleNotFoundError`.
 def build_module1_xml(
     config: FolioConfig,
     *,
-    client=None,
-    sync_date: str | None = None,
+    client: FolioReader | None = None,
     schema_path: Path = Path("docs/xsd/opencost_ibis.xsd"),
     mapping_path: Path = Path("config/ibis-mapping.yaml"),
-    institution: Institution | None = None,
+    institution: Institution,
 ) -> tuple[bytes, list[str]]:
 ```
 
@@ -998,7 +859,8 @@ def build_module1_xml(
 **Implementation:**
 
 - `argparse` with `--out` (required).
-- Build `FolioConfig`, `MappingConfig`, `Institution`.
+- Build `FolioConfig` and `Institution`; pass `IBIS_MAPPING_FILE` as a path
+  to the pipeline, which loads the mapping.
 - Call `build_module1_xml`.
 - Write bytes, print warnings.
 - `ibis_folio/__main__.py` calls `main()`.
@@ -1016,6 +878,7 @@ def build_module1_xml(
 - Create: `config/data/models/constants.py`
 - Create: `config/data/models/source.py`
 - Create: `config/data/models/import_record.py`
+- Create: `config/data/models/portal_settings.py`
 - Create: `config/data/models/institution.py`
 - Create: `config/data/models/publication.py`
 - Create: `config/data/models/publication_identifier.py`
@@ -1035,13 +898,40 @@ def build_module1_xml(
 import pytest
 from django.db import IntegrityError
 
-from config.data.models import Import, Publication, Source
+from config.data.models import (
+    Import,
+    Institution,
+    PortalSettings,
+    Publication,
+    Source,
+)
 
 pytestmark = pytest.mark.django_db
 
 
+def test__portal_settings__singleton__rejects_second_row():
+    PortalSettings.objects.create(
+        home_institution_name="TU Braunschweig",
+        home_currency="EUR",
+    )
+
+    with pytest.raises(IntegrityError):
+        PortalSettings.objects.create(
+            home_institution_name="Other Library",
+            home_currency="EUR",
+        )
+
+
+def test__portal_settings__currency_must_be_uppercase():
+    with pytest.raises(IntegrityError):
+        PortalSettings.objects.create(
+            home_institution_name="TU Braunschweig",
+            home_currency="eur",
+        )
+
+
 def test__source__active_import_is_unique():
-    source = Source.objects.create(kind=Source.Kind.FOLIO, name="folio-diku")
+    source = Source.objects.create(name="folio-diku")
     Import.objects.create(source=source, raw_xml="<data/>", content_hash="a")
 
     with pytest.raises(IntegrityError):
@@ -1049,10 +939,15 @@ def test__source__active_import_is_unique():
 
 
 def test__invoice__publication_owner__has_no_invoice_group():
-    source = Source.objects.create(kind=Source.Kind.FOLIO, name="folio-diku")
+    source = Source.objects.create(name="folio-diku")
     record = Import.objects.create(source=source, raw_xml="<data/>", content_hash="a")
+    institution = Institution.objects.create(
+        import_record=record, name="TU Braunschweig"
+    )
     publication = Publication.objects.create(
-        import_record=record, publication_type="book"
+        import_record=record,
+        institution=institution,
+        publication_type="book",
     )
 
     invoice = record.invoices.create(publication=publication, currency="EUR")
@@ -1067,7 +962,30 @@ Expected: `ModuleNotFoundError: config.data`.
 
 **Step 3: Implement**
 
-`Source` and `Import` keep the old source-scoped semantics.
+`Source`:
+
+- `name` (unique);
+- `tenant` (optional);
+- no institution fields; the home institution is global.
+
+`Import` keeps the source-scoped replacement semantics and one-active-import
+constraint.
+
+`PortalSettings` (singleton):
+
+- `home_institution_name`;
+- `home_institution_name_type`;
+- `home_institution_id_value`, `home_institution_id_type` (optional);
+- `home_currency` (uppercase ISO code, default `EUR`);
+- check constraint `pk=1` and currency regex.
+
+**Deferred to Module 2 (tracked in an issue):** an IBIS `Organization` tree
+(University -> Faculty -> Institute), a `PortalSettings` FK to the home
+`Organization`, and linking the import-scoped `Institution` projection to it
+for `funded_unit` reporting. For Module 1, `PortalSettings` keeps the home
+institution as plain configuration. Do **not** reference the import-scoped
+`Institution` model from `PortalSettings`; it is deleted and recreated on each
+source replacement.
 
 `Institution`:
 
@@ -1185,7 +1103,8 @@ Expected: `ModuleNotFoundError`.
 - `ImportStatus`: `IMPORTED`, `UNCHANGED`, `INVALID`.
 - `ImportResult`: status, import_id, errors, counts.
 - Validate first; on errors return INVALID and store nothing.
-- Compare institution names case-insensitively with the source.
+- Compare institution names case-insensitively with the single
+  `PortalSettings` home institution.
 - Hash raw XML; if an active import with the same hash exists, return
   UNCHANGED.
 - In a transaction:
@@ -1284,10 +1203,10 @@ Expected: `ModuleNotFoundError`.
 `SyncSettings`:
 
 - FOLIO base URL, tenant, username, password;
-- institution name/type/id;
 - source name;
 - `mapping_path` (publication-type/VAT config);
-- `schema_path` (profile).
+- `schema_path` (profile);
+- no institution fields; the adapter reads the `PortalSettings` singleton.
 
 `SyncSettings.from_env` reads the same variables as before.
 
@@ -1300,8 +1219,9 @@ Expected: `ModuleNotFoundError`.
 `folio_adapter.py`:
 
 - the only portal module that imports `ibis_folio`;
-- builds `FolioConfig` and `Institution`;
-- calls `build_module1_xml` with `MappingConfig.load(settings.mapping_path)`.
+- loads the single `PortalSettings` row;
+- builds `FolioConfig` and the home `Institution`;
+- calls `build_module1_xml` with the settings mapping path.
 
 `folio_sync.py`:
 
@@ -1397,6 +1317,95 @@ View/URL/template:
 
 ---
 
+## Task 21a: Add the Portal Settings page
+
+**Files:**
+- Create: `config/actions/portal_settings.py`
+- Create: `config/interfaces/http/forms.py`
+- Modify: `config/interfaces/http/views.py`
+- Modify: `config/interfaces/http/urls.py`
+- Modify: `config/interfaces/http/templates/base.html`
+- Create: `config/interfaces/http/templates/portal_settings.html`
+- Create: `tests/unit/portal/test_portal_settings_view.py`
+
+**Scope:** v1 has plain text fields, no auth, no Organization tree, and no
+currency enum. The page edits the singleton `PortalSettings` row.
+
+**Step 1: Write the failing tests**
+
+- `test__portal_settings__empty__renders_form` — GET `/settings/` renders the
+  form with no saved values.
+- `test__portal_settings__post__saves_singleton` — POST valid values (with
+  `home_currency="eur"`) creates the `PortalSettings` row with normalized
+  `"EUR"` and redirects to `/settings/`.
+- `test__portal_settings__post__updates_existing` — a second POST updates the
+  same singleton; still exactly one row.
+- `test__portal_settings__post__invalid_currency__rejects` — `"EURO"` is
+  rejected with a form error and nothing is saved.
+- `test__portal_settings__post__id_pair__requires_both` — id value and id type
+  are either both present or both empty, matching `Institution`.
+- `test__portal_settings__navigation__links_page` — the navigation contains a
+  `Settings` link and the page marks `settings` as active.
+
+**Step 2: Verify RED**
+
+Expected: `/settings/` is not routed; no form or template exists.
+
+**Step 3: Implement**
+
+`config/actions/portal_settings.py`:
+
+- `get_portal_settings() -> PortalSettings | None` — reads the singleton.
+- `save_portal_settings(...) -> PortalSettings` — `update_or_create(pk=1, ...)`.
+
+`config/interfaces/http/forms.py`:
+
+- `PortalSettingsForm` bound to `PortalSettings`; plain text inputs for
+  - `home_institution_name`
+  - `home_institution_name_type`
+  - `home_institution_id_value`
+  - `home_institution_id_type`
+  - `home_currency`
+- `clean_home_currency` strips whitespace, uppercases, and requires `^[A-Z]{3}$`.
+- validates that institution id value and id type are set together or both
+  blank.
+
+`config/interfaces/http/views.py`:
+
+- `portal_settings(request)` handles GET and POST:
+  - GET: loads existing settings or renders an unbound form;
+  - POST: validates the form, saves via `save_portal_settings`, adds a success
+    message, redirects to `portal-settings`; invalid input re-renders with
+    errors;
+  - passes `nav_active="settings"` and `page_title="Portal settings"`.
+
+`config/interfaces/http/urls.py`:
+
+- `path("settings/", views.portal_settings, name="portal-settings")`.
+
+`config/interfaces/http/templates/base.html`:
+
+- add a `Settings` navigation item with active state `settings`.
+
+`config/interfaces/http/templates/portal_settings.html`:
+
+- renders the form, CSRF token, field errors, and messages;
+- explains that the institution name must match the OpenCost `institution`
+  in XML (case-insensitive) and that home currency is used for display.
+
+**Non-goals (future issues):**
+
+- proper currency enum; until then plain text with model/form validation;
+- IBIS `Organization` tree and `PortalSettings.home_organization` FK;
+- authentication/permissions for the settings page;
+- FOLIO credentials and mapping management in the UI (still environment/file).
+
+**Step 4: Verify GREEN**
+
+`uv run pytest tests/unit/portal/test_portal_settings_view.py -v`
+
+---
+
 ## Task 22: Add the sync button
 
 **Files:**
@@ -1426,7 +1435,7 @@ View/URL/template:
 
 ## Plan B handoff
 
-Plan B ends after Task 22. Plan C now owns:
+Plan B ends after Task 22 (including Task 21a). Plan C now owns:
 
 - end-to-end assertions for `publication` and `contract`;
 - publication counts and amount counts;

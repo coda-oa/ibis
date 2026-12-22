@@ -13,8 +13,9 @@ reference, sync button behaviour, warnings and dashboard semantics, see
 
 FOLIO credentials are supplied through environment variables in the
 application environment; they are never stored in the database or shown in
-the portal. Add the following variables to `.envs/.local/django.env` for the
-local Compose stack, or to `.envs/production/django.env` for production:
+the portal. The variables are present as empty placeholders in
+`.envs/.local/django.env` for the local Compose stack and in
+`.envs/production/django.env` for production. Fill in:
 
 ```dotenv
 FOLIO_BASE_URL=https://folio.example.org

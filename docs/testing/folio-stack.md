@@ -29,10 +29,12 @@ production instance.
 | Platform release | `R1-2026.27` |
 | `app-platform-complete` | `3.3.6` |
 | `app-platform-minimal` | `2.1.8` |
-| PostgreSQL | `17-alpine` |
+| PostgreSQL | `16.11` (eureka-cli v2.0.3 generated stack; FOLIO requires >=16) |
+| Kafka | `4.1.1` |
+| OpenSearch | `3.5.0` |
 | `folio-kong` | `3.9.4` |
 | `folio-keycloak` | `26.5.4` |
-| `folio-module-sidecar` | `4.0.0` |
+| `folio-module-sidecar` | `4.0.2` test-stack override (descriptor pins `4.0.0`) |
 | `mgr-applications` | `4.0.1` |
 | `mgr-tenants` | `4.0.0` |
 | `mgr-tenant-entitlements` | `4.0.0` |
@@ -40,7 +42,11 @@ production instance.
 The machine-readable values live in
 `dockerfiles/folio-test/versions.env`. The lifecycle scripts patch the generated
 `config.combined.yaml` so that `lsp.url` points to the tagged `R1-2026-GA`
-descriptor rather than the floating `snapshot` branch.
+descriptor rather than the floating `snapshot` branch. They also disable the
+generated UI (`deploy-ui: false`), set `application.gateway-hostname: localhost`,
+remove deprecated MinIO services, map PostgreSQL to host port `5433`, and
+override the incomplete `folio-module-sidecar:4.0.0` image with `4.0.2`
+(`FOLIO_TEST_SIDECAR_VERSION`).
 
 The `combined` profile still resolves individual module versions through the
 FOLIO registry and application descriptors. When the stable baseline is recorded,
