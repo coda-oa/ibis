@@ -8,6 +8,17 @@ The Module 1 integration tests run against a disposable, backend-only FOLIO/Eure
 stack. It is pinned to the stable **R1-2026 (Trillium)** release and must never be
 confused with a developer's FOLIO instance or production.
 
+Unit tests run without FOLIO and form the default CI tier:
+
+```bash
+uv run poe unittests
+# or: uv run pytest -m "not integration"
+```
+
+The integration tests described below are opt-in and are skipped when
+`FOLIO_TEST_BASE_URL` is unset; they never fall back to a developer or
+production instance.
+
 ## Pinned baseline
 
 | Component | Version / revision |

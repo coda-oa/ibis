@@ -18,6 +18,8 @@ dev_addr = "localhost:8020"
 
 nav = [
   { "What is IBIS?" = "index.md" },
+  { "Module 1: FOLIO information provision" = "module-1-folio.md" },
+  { "Module 1: FOLIO setup (administrator)" = "module-1-folio-admin.md" },
   { "Production deployment" = "production.md" },
   { "FOLIO test stack" = "testing/folio-stack.md" },
 #  { "Markdown in 5min" = "markdown.md" },

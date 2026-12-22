@@ -9,8 +9,7 @@ only mandatory dependency; it is recommended to run IBIS on a Linux machine.
 
 ## Getting IBIS
 
-As we do not provide pre-built Docker images yet, the easiest way to deploy IBIS
-is to clone the Git repository:
+Deploy IBIS from the Git repository:
 
 ```bash
 git clone https://github.com/coda-oa/ibis
@@ -90,6 +89,15 @@ POSTGRES_PASSWORD=<your-password>
 The user (`ibis`) and database name (`ibis`) are fixed.
 
 It is recommended to comment out unused variables with a leading `#`.
+
+## Module 1: FOLIO information provision
+
+Module 1 requires the FOLIO connection environment variables and Portal
+Settings before the first sync. Administrator setup (environment variables,
+mapping deployment and first source initialization) is documented in
+[Module 1: FOLIO setup (administrator)](module-1-folio-admin.md). The
+librarian-facing mapping reference and dashboard usage are in
+[Module 1: FOLIO information provision](module-1-folio.md).
 
 ## Starting and stopping
 
