@@ -1,64 +1,34 @@
-import os
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
-import yaml
 from config.actions.folio_adapter import build_module1_xml
-from config.actions.folio_settings import SyncSettings
 from config.actions.folio_sync import sync_module1
 from config.data.models import (
     AmountPaid,
     Invoice,
-    PortalSettings,
     PublicationIdentifier,
     Source,
 )
 
 from tests.integration.folio_api import FolioApi, unique
 from tests.integration.folio_builders import create_paid_publication
+from tests.integration.module1_sync import (
+    create_portal_settings,
+    sync_settings,
+    write_mapping,
+)
 
 pytestmark = [pytest.mark.integration, pytest.mark.django_db]
-
-
-def _mapping(tmp_path: Path, material_type: str) -> Path:
-    path = tmp_path / "mapping.yaml"
-    path.write_text(
-        yaml.safe_dump(
-            {
-                "publication_type": {
-                    "material_type": {material_type: "book"},
-                },
-                "vat": {"adjustment_ids": []},
-            }
-        ),
-        encoding="utf-8",
-    )
-    return path
-
-
-def _settings(mapping_path: Path, source_name: str) -> SyncSettings:
-    return SyncSettings(
-        folio_base_url=os.environ["FOLIO_TEST_BASE_URL"],
-        folio_tenant=os.environ["FOLIO_TEST_TENANT"],
-        folio_username=os.environ["FOLIO_TEST_USERNAME"],
-        folio_password=os.environ["FOLIO_TEST_PASSWORD"],
-        source_name=source_name,
-        mapping_path=mapping_path,
-    )
 
 
 def test__sync__seeded_publication__imports_net_amount(tmp_path: Path):
     api = FolioApi()
     try:
         fixture = create_paid_publication(api)
-        mapping_path = _mapping(tmp_path, fixture.material_type_name)
-        settings = _settings(mapping_path, unique("publication"))
-        PortalSettings.objects.create(
-            pk=1,
-            home_institution_name="TU Braunschweig",
-            home_currency="EUR",
-        )
+        mapping_path = write_mapping(tmp_path, material_type=fixture.material_type_name)
+        settings = sync_settings(mapping_path, unique("publication"))
+        create_portal_settings()
 
         summary = sync_module1(settings, builder=build_module1_xml)
 

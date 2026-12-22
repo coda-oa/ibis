@@ -157,27 +157,93 @@ def create_one_time_order(
     )
 
 
+def create_ongoing_order(
+    api: FolioApi,
+    refs: BaselineRefs,
+    vendor_id: str,
+    *,
+    title: str,
+    tags: tuple[str, ...] = (),
+    price: float = 1500.0,
+    currency: str = "USD",
+) -> JsonObject:
+    return api.post(
+        "/orders/composite-orders",
+        {
+            "poNumber": unique("PO").replace("-", "")[:22],
+            "vendor": vendor_id,
+            "orderType": "Ongoing",
+            "ongoing": {
+                "interval": 12,
+                "isSubscription": True,
+                "manualRenewal": False,
+            },
+            "approved": True,
+            "workflowStatus": "Open",
+            "poLines": [
+                {
+                    "titleOrPackage": title,
+                    "orderFormat": "Physical Resource",
+                    "acquisitionMethod": _record_id(refs.acquisition_method),
+                    "isPackage": False,
+                    "source": "User",
+                    "details": {"productIds": []},
+                    "cost": {
+                        "currency": currency,
+                        "listUnitPrice": price,
+                        "quantityPhysical": 1,
+                        "quantityElectronic": 0,
+                        "poLineEstimatedPrice": price,
+                    },
+                    "physical": {
+                        "materialType": _record_id(refs.material_type),
+                        "createInventory": "Instance, Holding, Item",
+                    },
+                    "locations": [
+                        {
+                            "locationId": _record_id(refs.location),
+                            "quantity": 1,
+                            "quantityPhysical": 1,
+                            "quantityElectronic": 0,
+                        }
+                    ],
+                    "fundDistribution": [
+                        {
+                            "fundId": _record_id(refs.fund),
+                            "code": refs.fund["code"],
+                            "distributionType": "percentage",
+                            "value": 100.0,
+                        }
+                    ],
+                    "tags": {"tagList": list(tags)},
+                }
+            ],
+        },
+    )
+
+
 def create_invoice(
     api: FolioApi,
     vendor_id: str,
     fiscal_year_id: str,
     *,
     currency: str = "USD",
+    adjustments: tuple[JsonObject, ...] = (),
 ) -> JsonObject:
-    return api.post(
-        "/invoice/invoices",
-        {
-            "folioInvoiceNo": unique("INV"),
-            "vendorInvoiceNo": unique("VENDORINV"),
-            "vendorId": vendor_id,
-            "currency": currency,
-            "invoiceDate": "2026-11-24T00:00:00.000+00:00",
-            "status": "Open",
-            "paymentMethod": "Check",
-            "source": "User",
-            "fiscalYearId": fiscal_year_id,
-        },
-    )
+    payload: JsonObject = {
+        "folioInvoiceNo": unique("INV"),
+        "vendorInvoiceNo": unique("VENDORINV"),
+        "vendorId": vendor_id,
+        "currency": currency,
+        "invoiceDate": "2026-11-24T00:00:00.000+00:00",
+        "status": "Open",
+        "paymentMethod": "Check",
+        "source": "User",
+        "fiscalYearId": fiscal_year_id,
+    }
+    if adjustments:
+        payload["adjustments"] = list(adjustments)
+    return api.post("/invoice/invoices", payload)
 
 
 def create_invoice_line(
@@ -208,6 +274,46 @@ def create_invoice_line(
             "subTotal": amount,
         },
     )
+
+
+def create_adjustment_preset(api: FolioApi) -> JsonObject:
+    return api.post(
+        "/invoice-storage/adjustment-presets",
+        {
+            "description": unique("VAT"),
+            "exportToAccounting": False,
+            "prorate": "Not prorated",
+            "relationToTotal": "In addition to",
+            "type": "Amount",
+            "alwaysShow": False,
+            "defaultAmount": 190.0,
+        },
+    )
+
+
+def create_invoice_adjustment(
+    preset: JsonObject,
+    fund: JsonObject,
+    *,
+    amount: float = 190.0,
+) -> JsonObject:
+    return {
+        "adjustmentId": _record_id(preset),
+        "description": str(preset.get("description")),
+        "exportToAccounting": False,
+        "type": "Amount",
+        "value": amount,
+        "prorate": "Not prorated",
+        "relationToTotal": "In addition to",
+        "fundDistributions": [
+            {
+                "fundId": _record_id(fund),
+                "code": fund["code"],
+                "distributionType": "percentage",
+                "value": 100.0,
+            }
+        ],
+    }
 
 
 def approve_and_pay_invoice(api: FolioApi, invoice_id: str) -> None:
