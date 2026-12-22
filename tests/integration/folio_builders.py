@@ -253,6 +253,7 @@ def create_invoice_line(
     fund: JsonObject,
     *,
     amount: float = 10.0,
+    release_encumbrance: bool = True,
 ) -> JsonObject:
     return api.post(
         "/invoice/invoice-lines",
@@ -262,6 +263,7 @@ def create_invoice_line(
             "description": unique("Book line"),
             "quantity": 1,
             "invoiceLineStatus": "Open",
+            "releaseEncumbrance": release_encumbrance,
             "fundDistributions": [
                 {
                     "fundId": _record_id(fund),
