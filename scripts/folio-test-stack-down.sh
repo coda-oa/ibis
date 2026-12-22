@@ -14,9 +14,13 @@ fail() {
 }
 
 our_stack_running() {
+    local misc_dir="$HOME_DIR/.eureka/misc"
+    if command -v cygpath >/dev/null 2>&1; then
+        misc_dir="$(cygpath -w "$misc_dir")"
+    fi
     docker ps \
         --filter "label=com.docker.compose.project=eureka" \
-        --filter "label=com.docker.compose.project.working_dir=$HOME_DIR/.eureka/misc" \
+        --filter "label=com.docker.compose.project.working_dir=$misc_dir" \
         --format '{{.Names}}' | grep -q .
 }
 

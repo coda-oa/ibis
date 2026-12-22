@@ -51,10 +51,10 @@ jobs:
         env:
           DATABASE_URL: postgres://ibis:ibis-password@localhost:5432/ibis
         run: uv run python manage.py migrate
-      - name: Run tests
+      - name: Run unit tests
         env:
           DATABASE_URL: postgres://ibis:ibis-password@localhost:5432/ibis
-        run: uv run pytest
+        run: uv run pytest -m "not integration"
   build-image:
     runs-on: ubuntu-latest
     steps:

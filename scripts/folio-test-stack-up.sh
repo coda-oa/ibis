@@ -11,6 +11,7 @@ VOLUME_MARKER="$STATE_DIR/owned-volumes"
 
 source "$REPO_ROOT/dockerfiles/folio-test/versions.env"
 
+SIDECAR_VERSION="${FOLIO_TEST_SIDECAR_VERSION:-4.0.2}"
 FOLIO_TEST_BASE_URL="${FOLIO_TEST_BASE_URL:-http://localhost:8000}"
 FOLIO_TEST_TENANT="${FOLIO_TEST_TENANT:-diku}"
 FOLIO_TEST_USERNAME="${FOLIO_TEST_USERNAME:-diku_admin}"
@@ -23,9 +24,13 @@ fail() {
 }
 
 our_stack_running() {
+    local misc_dir="$HOME_DIR/.eureka/misc"
+    if command -v cygpath >/dev/null 2>&1; then
+        misc_dir="$(cygpath -w "$misc_dir")"
+    fi
     docker ps \
         --filter "label=com.docker.compose.project=eureka" \
-        --filter "label=com.docker.compose.project.working_dir=$HOME_DIR/.eureka/misc" \
+        --filter "label=com.docker.compose.project.working_dir=$misc_dir" \
         --format '{{.Names}}' | grep -q .
 }
 
@@ -120,8 +125,36 @@ fi
 if ! grep -q "refs/tags/${FOLIO_PLATFORM_LSP_TAG}/platform-descriptor.json" "$CONFIG_FILE"; then
     fail "config.combined.yaml does not reference the pinned platform-lsp tag ${FOLIO_PLATFORM_LSP_TAG}"
 fi
+if grep -q 'deploy-ui: true' "$CONFIG_FILE"; then
+    sed -i.bak 's/deploy-ui: true/deploy-ui: false/' "$CONFIG_FILE"
+fi
+if ! grep -q 'deploy-ui: false' "$CONFIG_FILE"; then
+    fail "config.combined.yaml does not disable the UI for the backend-only test stack"
+fi
+if grep -q '^  gateway-hostname:' "$CONFIG_FILE"; then
+    sed -i.bak 's/^  gateway-hostname:.*/  gateway-hostname: localhost/' "$CONFIG_FILE"
+elif grep -q '^application:' "$CONFIG_FILE"; then
+    sed -i.bak '/^application:/a\  gateway-hostname: localhost' "$CONFIG_FILE"
+else
+    fail "config.combined.yaml has no application section"
+fi
+if grep -q '^sidecar-module:' "$CONFIG_FILE"; then
+    if ! sed -n '/^sidecar-module:/,/^[^[:space:]]/p' "$CONFIG_FILE" | grep -q '^  version:'; then
+        sed -i.bak "/^sidecar-module:/a\\  version: ${SIDECAR_VERSION}" "$CONFIG_FILE"
+    fi
+fi
+COMPOSE_FILE="$HOME_DIR/.eureka/misc/docker-compose.yaml"
+if [[ -f "$COMPOSE_FILE" ]] && grep -q '^  minio:$' "$COMPOSE_FILE"; then
+    sed -i.bak '/^  minio:$/,/^  ftp-server:$/{/^  ftp-server:$/!d;}' "$COMPOSE_FILE"
+fi
+if [[ -f "$COMPOSE_FILE" ]] && grep -q '"5432:5432"' "$COMPOSE_FILE"; then
+    sed -i.bak 's/"5432:5432"/"5433:5432"/' "$COMPOSE_FILE"
+fi
+if [[ -f "$COMPOSE_FILE" ]] && ! grep -q '"5433:5432"' "$COMPOSE_FILE"; then
+    fail "could not map FOLIO PostgreSQL host port to 5433"
+fi
 
-HOME="$HOME_DIR" "$FOLIO_EUREKA_CLI" -p combined deployApplication --skipUi
+HOME="$HOME_DIR" "$FOLIO_EUREKA_CLI" -p combined deployApplication
 
 if ! wait_for_kong; then
     fail "Kong did not become healthy within ${FOLIO_TEST_WAIT_SECONDS}s"
