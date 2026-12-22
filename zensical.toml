@@ -19,6 +19,7 @@ dev_addr = "localhost:8020"
 nav = [
   { "What is IBIS?" = "index.md" },
   { "Production deployment" = "production.md" },
+  { "FOLIO test stack" = "testing/folio-stack.md" },
 #  { "Markdown in 5min" = "markdown.md" },
 ]
 

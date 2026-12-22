@@ -45,7 +45,7 @@ Use the Poe tasks from the repository root inside the dev container:
 - `uv run poe alltests` — all tests.
 
 The integration tier is not part of the default unit run. See
-`docs/plans/2026-11-24-folio-test-stack.md` for the test-stack setup.
+`docs/testing/folio-stack.md` for the test-stack setup.
 
 ### Pre-commit configuration
 

@@ -2,7 +2,8 @@
 
 Pinned baseline for the disposable FOLIO/Eureka stack used by IBIS integration
 tests. This directory contains the reviewable stack contract; lifecycle scripts
-live in `scripts/folio-test-stack-*.sh`.
+live in `scripts/folio-test-stack-*.sh`. See `docs/testing/folio-stack.md` for the
+operator workflow, environment variables, baseline keys and CI/trust constraints.
 
 ## Pinned baseline
 
@@ -81,8 +82,8 @@ ports to reserve:
 | Stripes UI (optional) | `3000` |
 
 `up` must refuse to start when another FOLIO stack is bound to these ports.
-Plan C takes `FOLIO_TEST_BASE_URL` from the started stack and never defaults it
-to the developer instance.
+Integration tests take `FOLIO_TEST_BASE_URL` from the started stack and never
+default it to a developer instance.
 
 ## Isolation and reset
 
@@ -112,7 +113,8 @@ Running reset must leave no seeded records from a previous run.
 - Docker Desktop/Engine with at least 12 GB available for the FOLIO/Eureka
   stack; the local developer setup used a 24 GB WSL VM to avoid OOM under load.
   The stable release additionally declares Kafka >= 4.2.0 and OpenSearch >= 3.5.0.
-- GitHub-hosted standard runners are not sufficient for this stack. Plan C
-  decides whether integration CI uses a larger runner or a self-hosted runner.
+- GitHub-hosted standard runners are not sufficient for this stack. Integration
+  CI requires a larger hosted runner or a self-hosted runner with Docker and
+  enough memory.
 - The stack waits for Kong and tenant login before tests run; startup takes
   several minutes.
