@@ -55,6 +55,7 @@ repos:
         name: Pyrefly (type checking)
         pass_filenames: false
         language: system
+        entry: uv run --no-sync pyrefly check
 
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.13.9
